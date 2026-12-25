@@ -155,7 +155,7 @@
         \EN{RAG}، \EN{Multi-Agent}، \EN{Arabic NLP}) في إطار معماري موحد عبر
         \EN{LangGraph}، وهو تكامل غير مسبوق في الأدبيات العربية وغير معتاد حتى
         في الأدبيات الإنجليزية، حيث تُقدَّم هذه التقنيات عادةً بشكل منفصل.
-  \item \textbf{المساهمة الابتكارية:} ابتكار طبقة الرؤى الذكية (\EN{Smart Views}) كآلية
+  \item \textbf{المساهمة الابتكارية:} ابتكار طبقة العروض الذكية (\EN{Smart Views}) كآلية
         لتبسيط مخطط قاعدة البيانات قبل توليد \EN{SQL}، مما يرفع دقة
         \EN{NL2SQL} بشكل ملحوظ ويُمثّل مساهمة بحثية أصلية قابلة للتعميم على
         أي نظام إدارة قواعد بيانات مؤسسية.
@@ -163,8 +163,8 @@
         مفتوح المصدر يدعم الفصحى والعامية في واجهة محادثة \EN{RTL}، مما يسدّ
         فجوةً واضحةً في دعم اللغة العربية في أنظمة الذكاء الاصطناعي المؤسسية.
   \item \textbf{المساهمة التطبيقية:} تقديم تطبيق ميداني متكامل للبنية متعددة
-        الوكلاء في بيئة مؤسسية تعليمية، باستخدام نظام \EN{Odoo Education}
-        كبيئة تطبيق واقعية، مع توثيق كامل للمنهجية وتقييم الأداء، مما يوفر
+        الوكلاء في بيئة مؤسسية تعليمية، باستخدام قاعدة بيانات جامعية موحدة تحاكي مخطط \EN{Odoo 17 / OpenEduCat}
+        كبيئة تطبيق واقعية قابلة للتعميم على أي قاعدة \EN{PostgreSQL}، مع توثيق كامل للمنهجية وتقييم الأداء، مما يوفر
         مرجعاً تطبيقياً للمؤسسات العربية الراغبة في تبني تقنيات مشابهة.
 \end{enumerate}
 
@@ -198,12 +198,10 @@
     \end{itemize}
   \item \textbf{قاعدة بيانات موحدة وآمنة:} لحفظ سجلات المستخدمين، والأنشطة،
         والمحادثات المخزنة.
-  \item \textbf{طبقة الرؤى الذكية} (\EN{Smart Views}): طبقة وسيطة مخصصة
+  \item \textbf{طبقة العروض الذكية} (\EN{Smart Views}): طبقة وسيطة مخصصة
         تبسط بنية قاعدة البيانات لرفع دقة تحويل النص إلى استعلامات
         (\EN{NL2SQL}).
-  \item \textbf{بيئة محاكاة \EN{Odoo ERP}:} نظام \EN{ERP} مفتوح المصدر يُستخدم
-        كبيئة تطبيق واقعية، يُحقن ببيانات اصطناعية تعادل خمس سنوات من النشاط المؤسسي
-        لاختبار النظام في ظروف قريبة من الواقع.
+  \item \textbf{قاعدة البيانات الجامعية التجريبية ومعالج الربط المؤسسي:} قاعدة بيانات \EN{PostgreSQL} موحدة تحاكي جوهر مخطط \EN{Odoo 17 / OpenEduCat} ومُحقونة ببيانات عربية حتمية للاختبار، مع معالج تهيئة أولية (\EN{/setup}) يتيح ربط أي قاعدة \EN{PostgreSQL} أو \EN{Neon} مؤسسية مباشرةً بحفظ مشفّر للاعتمادات (\EN{AEAD / AES-256-GCM}).
 \end{itemize}
 
 ويعمل النظام على رقمنة عمليات الوصول للبيانات وأتمتتها من خلال الآليات
@@ -237,10 +235,10 @@
 الرئيسيين المستفيدين من النظام.
 
 \subsection{النطاق الجغرافي (\EN{Geographical Scope})}
-يستهدف المشروع المؤسسات والجهات الأكاديمية بشكل عام. وسيُطبق النظام في
-مرحلته الأولى على نظام \EN{Odoo Education} المخصص لإدارة البيانات الجامعية،
-كبيئة تطبيق واقعية، مع إمكانية تعميم النظام لاحقاً على أي مؤسسة عربية تطلب
-بيئة محادثة ذكية باللغة العربية للوصول إلى بياناتها ومستنداتها.
+يستهدف المشروع المؤسسات والجهات الأكاديمية بشكل عام. وقد طُبّق النظام في
+مرحلته التشغيلية على قاعدة بيانات جامعية موحدة تحاكي جوهر مخطط \EN{Odoo 17 / OpenEduCat}،
+مع إتاحة الربط المباشر بأي قاعدة \EN{PostgreSQL} مؤسسية عبر معالج التهيئة الأولية والتهيئة الذكية،
+مما يمكّن من تعميمه على أي مؤسسة عربية تطلب بيئة محادثة ذكية باللغة العربية للوصول إلى بياناتها ومستنداتها.
 
 \subsection{النطاق الوظيفي (\EN{Functional Scope})}
 يشمل النطاق الوظيفي تطوير نظام محادثة ذكي يدمج بين أربع تقنيات أساسية:
@@ -259,8 +257,11 @@
         (\EN{Ollama} المحلي أو الواجهة السحابية)، ومراقبة صحة الحاويات
         والنظام.
   \item \textbf{مستخدمو المؤسسة (\EN{Tenant Users — TU}):} المستخدمون
-        المنتمون إلى المؤسسة المستفيدة، كلٌّ بحسب صلاحيته في إطار التحكم
-        المبني على الأدوار (\EN{RBAC})، ويتفرعون إلى ثلاثة أدوار:
+        المنتمون إلى المؤسسة المستفيدة في إطار التحكم المبني على الأدوار
+        (\EN{RBAC})، والذي نُفّذ عملياً في الواجهة عبر مسار إداري مرن بدورين
+        رئيسيين (\EN{admin} لمسؤول تقنية المعلومات، و\EN{user} للمستخدم
+        المؤسسي بصلاحيات ومشاهد مخصصة) مع الحفاظ على التوافق مع التفرع الوظيفي
+        للأدوار الثلاثة:
   \begin{itemize}
     \item \textbf{مسؤول تقنية المعلومات بالمؤسسة:} يختص بإدارة حسابات
           مستخدمي المؤسسة وأدوارهم، وربط وإدارة مصادر بيانات المؤسسة
@@ -286,8 +287,10 @@
   \item \textbf{قيود البيانات:} ندرة قواعد البيانات العربية الكاملة للاختبار.
   \item \textbf{قيود الوقت:} كون المشروع ضمن متطلبات التخرج يفرض جدولاً زمنياً
         محدوداً.
-  \item \textbf{قيود التمويل:} عدم توفر ميزانية للاعتماد على نماذج سحابية
-        مدفوعة، مما يُلزم بالاعتماد على حلول مفتوحة المصدر.
+  \item \textbf{قيود التمويل:} محدودية الميزانية، مما دفع إلى تصميم مزوّد ذكاء
+        موحّد يدعم التشغيل المحلي المجاني عبر \EN{Ollama} مع الاستفادة من الطبقات
+        المجانية والمنخفضة الكلفة للسحابة (\EN{Gemini} و\EN{Neon} و\EN{Vercel})
+        للتقييم والنشر التجريبي.
   \item \textbf{قيود الكوادر:} محدودية الفريق المعني بالتطوير والصيانة.
 \end{itemize}
 
@@ -351,7 +354,7 @@
 مستوى الملخص التنفيذي الذي يجسده الجدول المدمج للمراحل الكبرى
 ومعالمها الرسمية (الجدول~\ref{tab:unified_schedule})،
 ومستوى التنفيذ التفصيلي الذي يجسده مخططا جانت الشاملان بكامل المهام
-الثمانين والثلاثة موزعةً على صفوفهما على نمط لوحة العرض المعتمد في برامج
+التسع والسبعين موزعةً على صفوفهما على نمط لوحة العرض المعتمد في برامج
 إدارة المشاريع الاحترافية: لوحة بيانات جانبية لكل صف تثبت رمز المهمة
 ومددتها وتاريخَيها ومسؤولها بجوار شريطها الزمني الملوَّن وفق المسؤول عنها
 (القسم الفرعي~\ref{subsec:gantt})؛ فلا يتكرر عرض أي
@@ -382,9 +385,9 @@
 \hline
 \textbf{المرحلة الأولى: التحليل والتأسيس} (مشروع تخرج 1) & يوليو -- سبتمبر 2026 & جمع المتطلبات، تحليل الجدوى، وتصميم معمارية النظام (الفصول 1، 2، 3). & تسليم وثيقة مشروع تخرج 1، واجتياز المناقشة الأولى (\EN{M1}--\EN{M6}). \\
 \hline
-\textbf{المرحلة الثانية: التطوير التقني} (مشروع تخرج 2) & أكتوبر -- ديسمبر 2026 & تنفيذ 4 دورات تطوير (\EN{Sprints}) لبناء الوكلاء (\EN{SQL}، \EN{RAG})، دمج النظام، وتطوير الواجهات. & اعتماد تقارير الإنجاز الدورية، وتقديم نسخة برمجية قابلة للتشغيل (\EN{M8}--\EN{M10}). \\
+\textbf{المرحلة الثانية: التصميم والتطوير التقني} (مشروع تخرج 2) & أكتوبر -- ديسمبر 2026 & إتمام الفصل الرابع، وتنفيذ دورات التطوير (\EN{Sprint 0}--\EN{Sprint 4}) لبناء الوكلاء الخمسة، والتهيئة الذكية، ومعالج \EN{/setup}، ونظام \EN{RBAC} والتدقيق، ومحرك التقارير الرسمية، والواجهة العربية، والنشر السحابي الحي. & اعتماد الفصل الرابع وتقارير الإنجاز الدورية والنسخة التشغيلية الحية (\EN{M8}--\EN{M10}). \\
 \hline
-\textbf{المرحلة الثالثة: الاختبار والتسليم} & يناير 2027 & الاختبار الشامل (\EN{UAT})، التوثيق النهائي (الفصول 4--7)، وتجهيز العرض والبوستر. & تسليم الوثيقة النهائية، واجتياز المناقشة الختامية (\EN{M11}--\EN{M13}). \\
+\textbf{المرحلة الثالثة: التقييم والتسليم النهائي} & أواخر ديسمبر 2026 -- يناير 2027 & القياس الحي لدقة \EN{SQL} وأمانة \EN{RAG} والأمان والكمون، واختبار قبول المستخدمين (\EN{UAT})، واستكمال الفصول 5--7 وتجهيز العرض والبوستر. & تسليم الوثيقة النهائية، واجتياز المناقشة الختامية (\EN{M11}--\EN{M13}). \\
 \hline
 \end{tabular}
 \end{table}
@@ -397,8 +400,8 @@
 بالشكلين~\ref{fig:ganttP1} و\ref{fig:ganttP2}؛ إذ يعرض الشكل~\ref{fig:ganttP1}
 المرحلة الأولى كاملة (يوليو -- سبتمبر 2026) بجميع مهامها الأربع والأربعين
 موزعةً على صفوف حزمها الخمس، بينما يعرض الشكل~\ref{fig:ganttP2} المرحلتين
-الثانية والثالثة معاً (أكتوبر 2026 -- يناير 2027) بمهامها التسع والثلاثين
-موزعةً على صفوف حزمها الست، بعد أن كانت الفترة الانتقالية بين الفصلين
+الثانية والثالثة معاً (أكتوبر 2026 -- يناير 2027) بمهامها الخمس والثلاثين
+المحدَّثة وفق التنفيذ الفعلي موزعةً على صفوف حزمها الست، بعد أن كانت الفترة الانتقالية بين الفصلين
 موثقةً في
 مقدمة هذا القسم. وقد صُمِّم المخططان على نمط لوحة العرض المعتمد في
 برامج إدارة المشاريع الاحترافية (مثل \EN{MS Project}): لوحة واحدة
@@ -410,8 +413,8 @@
 تضم لوحة بيانات المهام ستة أعمدة مثبتة لكل صف: رمز المهمة في هيكل تجزئة
 العمل (\EN{WBS})، واسمها التنفيذي، ومدتها بالأيام التقويمية، وتاريخَي
 بدايتها ونهايتها بصيغة اليوم/الشهر، والمسؤول عنها برمز تخصصه
-(\EN{AI} للذكاء الاصطناعي، و\EN{BE} للواجهة الخلفية وقواعد البيانات،
-و\EN{FE} للواجهة الأمامية وتجربة المستخدم، و\EN{TM} للفريق كاملاً)، مع
+(\EN{AI} للقيادة والذكاء الاصطناعي، و\EN{DA} للبيانات والوكلاء، و\EN{BE} للخلفية والأمان،
+و\EN{FE} للواجهة الأمامية وتجربة المستخدم، و\EN{QA} للجودة والاختبار والتقييم، و\EN{TM} للفريق كاملاً)، مع
 صفوف الحزم المظللة التي تحمل رؤوساً بارزة تُجمِّع مهامها وتثبت حدود
 الحزمة في خط الأساس المعتمد في الجدول~\ref{tab:unified_schedule}. أما الجدول الزمني
 الرسومي فيعرض أشرطة المهام الملوَّنة وفق المسؤول عنها، وأشرطة الحزم
@@ -946,468 +949,439 @@
 \begin{figure}[H]
   \centering
 \definecolor{ownerAI}{HTML}{0E7490}%
+\definecolor{ownerDA}{HTML}{0F766E}%
 \definecolor{ownerBE}{HTML}{2E75B6}%
 \definecolor{ownerFE}{HTML}{6D28D9}%
+\definecolor{ownerQA}{HTML}{B45309}%
 \definecolor{ownerTM}{HTML}{64748B}%
 \newsavebox\gCBB
 \begin{lrbox}{\gCBB}%
 \begin{LTR}%
 \begin{tikzpicture}[x=1pt, y=1pt]
-\fill[kauprimary] (0,482.2) rectangle (517.8,495.0);
-\fill[kauprimary!14] (0,470.6) rectangle (293.8,482.2);
-\fill[kauprimary!7] (0,460.4) rectangle (293.8,470.6);
-\fill[kauprimary!22] (293.8,460.4) rectangle (517.8,482.2);
-\fill[kauprimary!10] (0,450.1) rectangle (517.8,460.4);
-\fill[kauprimary!10] (0,388.7) rectangle (517.8,399.0);
-\fill[kauprimary!10] (0,306.9) rectangle (517.8,317.1);
-\fill[kauprimary!10] (0,204.6) rectangle (517.8,214.8);
-\fill[kauprimary!10] (0,122.8) rectangle (517.8,133.0);
+\fill[kauprimary] (0,441.2) rectangle (517.8,454.0);
+\fill[kauprimary!14] (0,429.6) rectangle (293.8,441.2);
+\fill[kauprimary!7] (0,419.4) rectangle (293.8,429.6);
+\fill[kauprimary!22] (293.8,419.4) rectangle (517.8,441.2);
+\fill[kauprimary!10] (0,409.2) rectangle (517.8,419.4);
+\fill[kauprimary!10] (0,358.0) rectangle (517.8,368.2);
+\fill[kauprimary!10] (0,276.2) rectangle (517.8,286.4);
+\fill[kauprimary!10] (0,184.1) rectangle (517.8,194.3);
+\fill[kauprimary!10] (0,122.7) rectangle (517.8,133.0);
 \fill[kauprimary!10] (0,71.6) rectangle (517.8,81.8);
-\fill[gray!38] (270.1,470.6) rectangle (276.0,0.0);
-\fill[gray!38] (249.3,470.6) rectangle (255.3,0.0);
-\fill[gray!38] (228.5,470.6) rectangle (234.5,0.0);
-\fill[gray!38] (207.8,470.6) rectangle (213.7,0.0);
-\fill[gray!38] (187.0,470.6) rectangle (192.9,0.0);
-\fill[gray!38] (166.2,470.6) rectangle (172.1,0.0);
-\fill[gray!38] (145.4,470.6) rectangle (151.4,0.0);
-\fill[gray!38] (124.7,470.6) rectangle (130.6,0.0);
-\fill[gray!38] (103.9,470.6) rectangle (109.8,0.0);
-\fill[gray!38] (83.1,470.6) rectangle (89.0,0.0);
-\fill[gray!38] (62.3,470.6) rectangle (68.3,0.0);
-\fill[gray!38] (41.6,470.6) rectangle (47.5,0.0);
-\fill[gray!38] (20.8,470.6) rectangle (26.7,0.0);
-\fill[gray!38] (0.0,470.6) rectangle (5.9,0.0);
-\draw[gray!55, line width=0.45pt] (249.3,0) -- (249.3,482.2);
-\draw[gray!55, line width=0.45pt] (160.3,0) -- (160.3,482.2);
-\draw[gray!55, line width=0.45pt] (68.3,0) -- (68.3,482.2);
-\draw[gray!45, line width=0.3pt] (290.9,0) -- (290.9,470.6);
-\draw[gray!45, line width=0.3pt] (270.1,0) -- (270.1,470.6);
-\draw[gray!45, line width=0.3pt] (249.3,0) -- (249.3,470.6);
-\draw[gray!45, line width=0.3pt] (228.5,0) -- (228.5,470.6);
-\draw[gray!45, line width=0.3pt] (207.8,0) -- (207.8,470.6);
-\draw[gray!45, line width=0.3pt] (187.0,0) -- (187.0,470.6);
-\draw[gray!45, line width=0.3pt] (166.2,0) -- (166.2,470.6);
-\draw[gray!45, line width=0.3pt] (145.4,0) -- (145.4,470.6);
-\draw[gray!45, line width=0.3pt] (124.7,0) -- (124.7,470.6);
-\draw[gray!45, line width=0.3pt] (103.9,0) -- (103.9,470.6);
-\draw[gray!45, line width=0.3pt] (83.1,0) -- (83.1,470.6);
-\draw[gray!45, line width=0.3pt] (62.3,0) -- (62.3,470.6);
-\draw[gray!45, line width=0.3pt] (41.6,0) -- (41.6,470.6);
-\draw[gray!45, line width=0.3pt] (20.8,0) -- (20.8,470.6);
-\fill[kaudark!90] (276.0,453.8) rectangle (293.8,456.1);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (287.9,441.9) rectangle (293.8,448.1);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (282.0,431.7) rectangle (293.8,437.8);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (279.0,421.5) rectangle (287.9,427.6);
-\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (276.0,411.2) rectangle (284.9,417.4);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (276.0,401.0) rectangle (282.0,407.2);
-\fill[kaudark!90] (207.8,392.4) rectangle (276.0,394.7);
-\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (261.2,380.6) rectangle (276.0,386.7);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (249.3,370.3) rectangle (264.2,376.5);
-\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (237.4,360.1) rectangle (252.3,366.2);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (228.5,349.9) rectangle (243.4,356.0);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (222.6,339.6) rectangle (234.5,345.8);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (213.7,329.4) rectangle (225.6,335.5);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (207.8,319.2) rectangle (216.7,325.3);
-\fill[kaudark!90] (118.7,310.6) rectangle (207.8,312.8);
-\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (184.0,298.7) rectangle (207.8,304.9);
-\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (160.3,288.5) rectangle (184.0,294.6);
-\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (136.5,278.3) rectangle (160.3,284.4);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (154.3,268.0) rectangle (207.8,274.2);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (136.5,257.8) rectangle (181.1,263.9);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (118.7,247.6) rectangle (160.3,253.7);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (118.7,237.3) rectangle (207.8,243.5);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (118.7,227.1) rectangle (136.5,233.2);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (118.7,216.9) rectangle (127.6,223.0);
-\fill[kaudark!90] (32.6,208.3) rectangle (118.7,210.5);
-\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (97.9,196.4) rectangle (118.7,202.6);
-\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (77.2,186.2) rectangle (97.9,192.3);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (59.4,176.0) rectangle (77.2,182.1);
-\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (53.4,165.7) rectangle (74.2,171.9);
-\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (44.5,155.5) rectangle (59.4,161.6);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (38.6,145.3) rectangle (56.4,151.4);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (32.6,135.0) rectangle (41.6,141.2);
-\fill[kaudark!90] (32.6,126.4) rectangle (68.3,128.7);
-\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (56.4,114.6) rectangle (68.3,120.7);
+\fill[gray!38] (270.1,429.6) rectangle (276.0,0.0);
+\fill[gray!38] (249.3,429.6) rectangle (255.2,0.0);
+\fill[gray!38] (228.5,429.6) rectangle (234.4,0.0);
+\fill[gray!38] (207.7,429.6) rectangle (213.7,0.0);
+\fill[gray!38] (187.0,429.6) rectangle (192.9,0.0);
+\fill[gray!38] (166.2,429.6) rectangle (172.1,0.0);
+\fill[gray!38] (145.4,429.6) rectangle (151.4,0.0);
+\fill[gray!38] (124.6,429.6) rectangle (130.6,0.0);
+\fill[gray!38] (103.9,429.6) rectangle (109.8,0.0);
+\fill[gray!38] (83.1,429.6) rectangle (89.0,0.0);
+\fill[gray!38] (62.3,429.6) rectangle (68.3,0.0);
+\fill[gray!38] (41.5,429.6) rectangle (47.5,0.0);
+\fill[gray!38] (20.8,429.6) rectangle (26.7,0.0);
+\fill[gray!38] (0.0,429.6) rectangle (5.9,0.0);
+\draw[gray!55, line width=0.45pt] (249.3,0) -- (249.3,441.2);
+\draw[gray!55, line width=0.45pt] (160.3,0) -- (160.3,441.2);
+\draw[gray!55, line width=0.45pt] (68.3,0) -- (68.3,441.2);
+\draw[gray!45, line width=0.3pt] (290.8,0) -- (290.8,429.6);
+\draw[gray!45, line width=0.3pt] (270.1,0) -- (270.1,429.6);
+\draw[gray!45, line width=0.3pt] (249.3,0) -- (249.3,429.6);
+\draw[gray!45, line width=0.3pt] (228.5,0) -- (228.5,429.6);
+\draw[gray!45, line width=0.3pt] (207.7,0) -- (207.7,429.6);
+\draw[gray!45, line width=0.3pt] (187.0,0) -- (187.0,429.6);
+\draw[gray!45, line width=0.3pt] (166.2,0) -- (166.2,429.6);
+\draw[gray!45, line width=0.3pt] (145.4,0) -- (145.4,429.6);
+\draw[gray!45, line width=0.3pt] (124.6,0) -- (124.6,429.6);
+\draw[gray!45, line width=0.3pt] (103.9,0) -- (103.9,429.6);
+\draw[gray!45, line width=0.3pt] (83.1,0) -- (83.1,429.6);
+\draw[gray!45, line width=0.3pt] (62.3,0) -- (62.3,429.6);
+\draw[gray!45, line width=0.3pt] (41.5,0) -- (41.5,429.6);
+\draw[gray!45, line width=0.3pt] (20.8,0) -- (20.8,429.6);
+\fill[kaudark!90] (213.7,412.9) rectangle (293.8,415.1);
+\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (287.9,400.9) rectangle (293.8,407.1);
+\filldraw[fill=ownerDA!55, draw=ownerDA, line width=0.4pt] (231.5,390.7) rectangle (293.8,396.9);
+\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (231.5,380.5) rectangle (287.9,386.7);
+\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (213.7,370.2) rectangle (284.9,376.4);
+\fill[kaudark!90] (207.7,361.7) rectangle (276.0,363.9);
+\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (237.4,349.8) rectangle (276.0,356.0);
+\filldraw[fill=ownerDA!55, draw=ownerDA, line width=0.4pt] (216.6,339.6) rectangle (264.1,345.8);
+\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (225.5,329.3) rectangle (252.3,335.5);
+\filldraw[fill=ownerQA!55, draw=ownerQA, line width=0.4pt] (219.6,319.1) rectangle (243.3,325.3);
+\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (213.7,308.9) rectangle (234.4,315.1);
+\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (213.7,298.6) rectangle (225.5,304.8);
+\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (207.7,288.4) rectangle (216.6,294.6);
+\fill[kaudark!90] (86.1,279.9) rectangle (216.6,282.1);
+\filldraw[fill=ownerDA!55, draw=ownerDA, line width=0.4pt] (172.1,267.9) rectangle (216.6,274.1);
+\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (145.4,257.7) rectangle (172.1,263.9);
+\filldraw[fill=ownerDA!55, draw=ownerDA, line width=0.4pt] (124.6,247.5) rectangle (148.4,253.7);
+\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (92.0,237.3) rectangle (118.7,243.5);
+\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (86.1,227.0) rectangle (92.0,233.2);
+\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (86.1,216.8) rectangle (207.7,223.0);
+\filldraw[fill=ownerQA!55, draw=ownerQA, line width=0.4pt] (86.1,206.6) rectangle (216.6,212.8);
+\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (86.1,196.3) rectangle (175.1,202.5);
+\fill[kaudark!90] (32.6,187.8) rectangle (86.1,190.0);
+\filldraw[fill=ownerQA!55, draw=ownerQA, line width=0.4pt] (65.3,175.9) rectangle (86.1,182.1);
+\filldraw[fill=ownerBE!55, draw=ownerBE, line width=0.4pt] (56.4,165.6) rectangle (77.2,171.8);
+\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (44.5,155.4) rectangle (59.4,161.6);
+\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (38.6,145.2) rectangle (56.4,151.4);
+\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (32.6,135.0) rectangle (41.5,141.2);
+\fill[kaudark!90] (32.6,126.4) rectangle (68.3,128.6);
+\filldraw[fill=ownerAI!55, draw=ownerAI, line width=0.4pt] (56.4,114.5) rectangle (68.3,120.7);
 \filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (50.5,104.3) rectangle (59.4,110.5);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (44.5,94.1) rectangle (53.4,100.3);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (32.6,83.9) rectangle (41.6,90.0);
+\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (44.5,94.0) rectangle (53.4,100.2);
+\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (32.6,83.8) rectangle (41.5,90.0);
 \fill[kaudark!90] (0.0,75.3) rectangle (68.3,77.5);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (53.4,63.4) rectangle (68.3,69.6);
-\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (47.5,53.2) rectangle (59.4,59.3);
-\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (41.6,43.0) rectangle (53.4,49.1);
-\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (41.6,32.7) rectangle (47.5,38.9);
-\filldraw[fill=kauaccent!35, draw=kauaccent!70!black, line width=0.4pt] (23.7,22.5) rectangle (41.6,28.6);
-\filldraw[fill=kauaccent!75, draw=kauaccent!80!black, line width=0.4pt] (0.0,12.3) rectangle (23.7,18.4);
+\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (53.4,63.3) rectangle (68.3,69.5);
+\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (47.5,53.1) rectangle (59.4,59.3);
+\filldraw[fill=ownerFE!45, draw=ownerFE, line width=0.4pt] (41.5,42.9) rectangle (53.4,49.1);
+\filldraw[fill=ownerTM!50, draw=ownerTM, line width=0.4pt] (41.5,32.7) rectangle (47.5,38.9);
+\filldraw[fill=kauaccent!35, draw=kauaccent!70!black, line width=0.4pt] (23.7,22.4) rectangle (41.5,28.6);
+\filldraw[fill=kauaccent!75, draw=kauaccent!80!black, line width=0.4pt] (0.0,12.2) rectangle (23.7,18.4);
 \filldraw[fill=kauaccent!75, draw=kauaccent!80!black, line width=0.4pt] (0.0,2.0) rectangle (11.9,8.2);
-\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (283.4,445.0) {};
-\node[anchor=east, font=\tiny\bfseries, inner sep=0pt] at (279.2,445.0) {\EN{M8 20/10}};
-\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (209.2,322.2) {};
-\node[anchor=east, font=\tiny\bfseries, inner sep=0pt] at (205.0,322.2) {\EN{M9 14/11}};
-\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (120.2,219.9) {};
-\node[anchor=east, font=\tiny\bfseries, inner sep=0pt] at (116.0,219.9) {\EN{M10 14/12}};
+\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (283.4,404.0) {};
+\node[anchor=east, font=\tiny\bfseries, inner sep=0pt] at (279.2,404.0) {\EN{M8 20/10}};
+\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (209.2,291.5) {};
+\node[anchor=east, font=\tiny\bfseries, inner sep=0pt] at (205.0,291.5) {\EN{M9 14/11}};
+\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (120.2,250.6) {};
+\node[anchor=east, font=\tiny\bfseries, inner sep=0pt] at (116.0,250.6) {\EN{M10 14/12}};
 \node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (34.1,138.1) {};
-\node[anchor=south, font=\tiny\bfseries, inner sep=0pt] at (34.1,140.6) {\EN{M12 12/01}};
-\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (43.0,46.0) {};
-\node[anchor=south, font=\tiny\bfseries, inner sep=0pt] at (43.0,48.5) {\EN{M11 09/01}};
-\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (22.3,25.6) {};
-\node[anchor=south, font=\tiny\bfseries, inner sep=0pt] at (22.3,28.1) {\EN{M13 16/01}};
-\draw[-stealth, kauprimary, line width=0.75pt] (207.8,393.9) -- (204.8,393.9) -- (204.8,301.8) -- (184.0,301.8);
-\draw[-stealth, kauprimary, line width=0.75pt] (184.0,301.8) -- (181.0,301.8) -- (181.0,291.6) -- (160.3,291.6);
-\draw[-stealth, kauprimary, line width=0.75pt] (160.3,291.6) -- (157.3,291.6) -- (157.3,281.3) -- (136.5,281.3);
-\draw[-stealth, kauprimary, line width=0.75pt] (136.5,281.3) -- (133.5,281.3) -- (133.5,230.2) -- (118.7,230.2);
-\draw[-stealth, kauprimary, line width=0.75pt] (118.7,230.2) -- (115.7,230.2) -- (115.7,209.7) -- (32.6,209.7);
-\draw[-stealth, kauprimary, line width=0.75pt] (32.6,209.7) -- (29.6,209.7) -- (29.6,15.3) -- (0.0,15.3);
-\draw[kauprimary!50, line width=0.5pt] (0,460.4) rectangle (517.8,460.4);
-\draw[kauprimary!45, line width=0.45pt] (0,450.1) -- (517.8,450.1);
-\draw[gray!32, line width=0.3pt] (0,439.9) -- (517.8,439.9);
-\draw[gray!32, line width=0.3pt] (0,429.7) -- (517.8,429.7);
-\draw[gray!32, line width=0.3pt] (0,419.4) -- (517.8,419.4);
-\draw[gray!32, line width=0.3pt] (0,409.2) -- (517.8,409.2);
-\draw[gray!32, line width=0.3pt] (0,399.0) -- (517.8,399.0);
-\draw[kauprimary!45, line width=0.45pt] (0,388.7) -- (517.8,388.7);
+\node[anchor=west, font=\tiny\bfseries, inner sep=0pt] at (45.0,138.1) {\EN{M12 12/01}};
+\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (43.0,35.8) {};
+\node[anchor=west, font=\tiny\bfseries, inner sep=0pt] at (51.0,35.8) {\EN{M11 09/01}};
+\node[diamond, fill=kauaccent, draw=kauaccent!60, inner sep=2.6pt, line width=0.4pt] at (22.2,15.3) {};
+\node[anchor=west, font=\tiny\bfseries, inner sep=0pt] at (26.5,15.3) {\EN{M13 16/01}};
+\draw[-stealth, kauprimary, line width=0.75pt] (207.7,363.1) -- (205.2,363.1) -- (205.2,271.0) -- (216.6,271.0);
+\draw[-stealth, kauprimary, line width=0.75pt] (172.1,271.0) -- (169.6,271.0) -- (169.6,260.8) -- (172.1,260.8);
+\draw[-stealth, kauprimary, line width=0.75pt] (145.4,260.8) -- (142.9,260.8) -- (142.9,250.6) -- (148.4,250.6);
+\draw[-stealth, kauprimary, line width=0.75pt] (124.6,250.6) -- (122.1,250.6) -- (122.1,240.4) -- (118.7,240.4);
+\draw[-stealth, kauprimary, line width=0.75pt] (92.0,240.4) -- (89.5,240.4) -- (89.5,230.1) -- (92.0,230.1);
+\draw[-stealth, kauprimary, line width=0.75pt] (86.1,230.1) -- (83.6,230.1) -- (83.6,189.2) -- (86.1,189.2);
+\draw[-stealth, kauprimary, line width=0.75pt] (32.6,189.2) -- (30.1,189.2) -- (30.1,15.3) -- (23.7,15.3);
+\draw[kauprimary!50, line width=0.5pt] (0,419.4) -- (517.8,419.4);
+\draw[kauprimary!45, line width=0.45pt] (0,409.2) -- (517.8,409.2);
+\draw[gray!32, line width=0.3pt] (0,398.9) -- (517.8,398.9);
+\draw[gray!32, line width=0.3pt] (0,388.7) -- (517.8,388.7);
 \draw[gray!32, line width=0.3pt] (0,378.5) -- (517.8,378.5);
-\draw[gray!32, line width=0.3pt] (0,368.3) -- (517.8,368.3);
-\draw[gray!32, line width=0.3pt] (0,358.1) -- (517.8,358.1);
+\draw[gray!32, line width=0.3pt] (0,368.2) -- (517.8,368.2);
+\draw[kauprimary!45, line width=0.45pt] (0,358.0) -- (517.8,358.0);
 \draw[gray!32, line width=0.3pt] (0,347.8) -- (517.8,347.8);
 \draw[gray!32, line width=0.3pt] (0,337.6) -- (517.8,337.6);
-\draw[gray!32, line width=0.3pt] (0,327.4) -- (517.8,327.4);
+\draw[gray!32, line width=0.3pt] (0,327.3) -- (517.8,327.3);
 \draw[gray!32, line width=0.3pt] (0,317.1) -- (517.8,317.1);
-\draw[kauprimary!45, line width=0.45pt] (0,306.9) -- (517.8,306.9);
-\draw[gray!32, line width=0.3pt] (0,296.7) -- (517.8,296.7);
+\draw[gray!32, line width=0.3pt] (0,306.9) -- (517.8,306.9);
+\draw[gray!32, line width=0.3pt] (0,296.6) -- (517.8,296.6);
 \draw[gray!32, line width=0.3pt] (0,286.4) -- (517.8,286.4);
-\draw[gray!32, line width=0.3pt] (0,276.2) -- (517.8,276.2);
-\draw[gray!32, line width=0.3pt] (0,266.0) -- (517.8,266.0);
-\draw[gray!32, line width=0.3pt] (0,255.8) -- (517.8,255.8);
+\draw[kauprimary!45, line width=0.45pt] (0,276.2) -- (517.8,276.2);
+\draw[gray!32, line width=0.3pt] (0,265.9) -- (517.8,265.9);
+\draw[gray!32, line width=0.3pt] (0,255.7) -- (517.8,255.7);
 \draw[gray!32, line width=0.3pt] (0,245.5) -- (517.8,245.5);
 \draw[gray!32, line width=0.3pt] (0,235.3) -- (517.8,235.3);
-\draw[gray!32, line width=0.3pt] (0,225.1) -- (517.8,225.1);
+\draw[gray!32, line width=0.3pt] (0,225.0) -- (517.8,225.0);
 \draw[gray!32, line width=0.3pt] (0,214.8) -- (517.8,214.8);
-\draw[kauprimary!45, line width=0.45pt] (0,204.6) -- (517.8,204.6);
-\draw[gray!32, line width=0.3pt] (0,194.4) -- (517.8,194.4);
-\draw[gray!32, line width=0.3pt] (0,184.1) -- (517.8,184.1);
+\draw[gray!32, line width=0.3pt] (0,204.6) -- (517.8,204.6);
+\draw[gray!32, line width=0.3pt] (0,194.3) -- (517.8,194.3);
+\draw[kauprimary!45, line width=0.45pt] (0,184.1) -- (517.8,184.1);
 \draw[gray!32, line width=0.3pt] (0,173.9) -- (517.8,173.9);
-\draw[gray!32, line width=0.3pt] (0,163.7) -- (517.8,163.7);
+\draw[gray!32, line width=0.3pt] (0,163.6) -- (517.8,163.6);
 \draw[gray!32, line width=0.3pt] (0,153.4) -- (517.8,153.4);
 \draw[gray!32, line width=0.3pt] (0,143.2) -- (517.8,143.2);
 \draw[gray!32, line width=0.3pt] (0,133.0) -- (517.8,133.0);
-\draw[kauprimary!45, line width=0.45pt] (0,122.8) -- (517.8,122.8);
+\draw[kauprimary!45, line width=0.45pt] (0,122.7) -- (517.8,122.7);
 \draw[gray!32, line width=0.3pt] (0,112.5) -- (517.8,112.5);
 \draw[gray!32, line width=0.3pt] (0,102.3) -- (517.8,102.3);
-\draw[gray!32, line width=0.3pt] (0,92.1) -- (517.8,92.1);
+\draw[gray!32, line width=0.3pt] (0,92.0) -- (517.8,92.0);
 \draw[gray!32, line width=0.3pt] (0,81.8) -- (517.8,81.8);
 \draw[kauprimary!45, line width=0.45pt] (0,71.6) -- (517.8,71.6);
-\draw[gray!32, line width=0.3pt] (0,61.4) -- (517.8,61.4);
+\draw[gray!32, line width=0.3pt] (0,61.3) -- (517.8,61.3);
 \draw[gray!32, line width=0.3pt] (0,51.1) -- (517.8,51.1);
 \draw[gray!32, line width=0.3pt] (0,40.9) -- (517.8,40.9);
 \draw[gray!32, line width=0.3pt] (0,30.7) -- (517.8,30.7);
-\draw[gray!32, line width=0.3pt] (0,20.5) -- (517.8,20.5);
+\draw[gray!32, line width=0.3pt] (0,20.4) -- (517.8,20.4);
 \draw[gray!32, line width=0.3pt] (0,10.2) -- (517.8,10.2);
-\draw[gray!32, line width=0.3pt] (0,0.0) -- (517.8,0.0);
-\draw[kauprimary!70, line width=0.6pt] (0,482.2) -- (517.8,482.2);
-\draw[kauprimary!35, line width=0.4pt] (0,470.6) -- (293.8,470.6);
-\draw[gray!35, line width=0.3pt] (315.8,0) -- (315.8,460.4);
-\draw[kauprimary!55, line width=0.4pt] (315.8,460.4) -- (315.8,482.2);
-\draw[gray!35, line width=0.3pt] (440.8,0) -- (440.8,460.4);
-\draw[kauprimary!55, line width=0.4pt] (440.8,460.4) -- (440.8,482.2);
-\draw[gray!35, line width=0.3pt] (457.8,0) -- (457.8,460.4);
-\draw[kauprimary!55, line width=0.4pt] (457.8,460.4) -- (457.8,482.2);
-\draw[gray!35, line width=0.3pt] (477.3,0) -- (477.3,460.4);
-\draw[kauprimary!55, line width=0.4pt] (477.3,460.4) -- (477.3,482.2);
-\draw[gray!35, line width=0.3pt] (496.8,0) -- (496.8,460.4);
-\draw[kauprimary!55, line width=0.4pt] (496.8,460.4) -- (496.8,482.2);
-\draw[kauprimary!60, line width=0.65pt] (293.8,0) -- (293.8,482.2);
-\draw[kauprimary!70, line width=0.8pt] (0,0) rectangle (517.8,495.0);
-\node[font=\scriptsize\bfseries, text=white, inner sep=0pt] at (258.9,488.6) {\textarabic{مشروع التخرج 2 — المرحلتان الثانية والثالثة: التنفيذ والاختبار والتسليم النهائي}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (271.6,476.4) {\textarabic{أكتوبر 2026}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (204.8,476.4) {\textarabic{نوفمبر}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (114.3,476.4) {\textarabic{ديسمبر}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (34.1,476.4) {\textarabic{يناير 2027}};
-\node[font=\tiny, inner sep=0pt] at (280.5,465.5) {\textarabic{١}};
-\node[font=\tiny, inner sep=0pt] at (259.7,465.5) {\textarabic{٢}};
-\node[font=\tiny, inner sep=0pt] at (238.9,465.5) {\textarabic{٣}};
-\node[font=\tiny, inner sep=0pt] at (218.2,465.5) {\textarabic{٤}};
-\node[font=\tiny, inner sep=0pt] at (197.4,465.5) {\textarabic{٥}};
-\node[font=\tiny, inner sep=0pt] at (176.6,465.5) {\textarabic{٦}};
-\node[font=\tiny, inner sep=0pt] at (155.8,465.5) {\textarabic{٧}};
-\node[font=\tiny, inner sep=0pt] at (135.0,465.5) {\textarabic{٨}};
-\node[font=\tiny, inner sep=0pt] at (114.3,465.5) {\textarabic{٩}};
-\node[font=\tiny, inner sep=0pt] at (93.5,465.5) {\textarabic{١٠}};
-\node[font=\tiny, inner sep=0pt] at (72.7,465.5) {\textarabic{١١}};
-\node[font=\tiny, inner sep=0pt] at (51.9,465.5) {\textarabic{١٢}};
-\node[font=\tiny, inner sep=0pt] at (31.2,465.5) {\textarabic{١٣}};
-\node[font=\tiny, inner sep=0pt] at (10.4,465.5) {\textarabic{١٤}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (304.8,471.3) {\textarabic{الرمز}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,471.3) {\textarabic{المهمة}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (449.3,471.3) {\textarabic{الأيام}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (467.6,471.3) {\textarabic{البداية}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (487.1,471.3) {\textarabic{النهاية}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (507.3,471.3) {\textarabic{المسؤول}};
-\node[font=\tiny, inner sep=0pt] at (304.8,455.2) {\textarabic{٢.١}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,455.2) {\textbf{\textarabic{حزمة التهيئة التقنية}}};
-\node[font=\tiny, inner sep=0pt] at (449.3,455.2) {\textarabic{٦}};
-\node[font=\tiny, inner sep=0pt] at (467.6,455.2) {\EN{17/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,455.2) {\EN{22/10}};
-\node[font=\tiny, inner sep=0pt] at (507.3,455.2) {\textarabic{الفريق}};
-\node[font=\tiny, inner sep=0pt] at (304.8,445.0) {\textarabic{٢.١.١}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,445.0) {\textarabic{استيعاب ملاحظات المناقشة الأولى}};
-\node[font=\tiny, inner sep=0pt] at (449.3,445.0) {\textarabic{٢}};
-\node[font=\tiny, inner sep=0pt] at (467.6,445.0) {\EN{17/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,445.0) {\EN{18/10}};
-\node[font=\tiny, inner sep=0pt] at (507.3,445.0) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,434.8) {\textarabic{٢.١.٢}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,434.8) {\textarabic{بيئة الحاويات الموحدة للخدمات}};
-\node[font=\tiny, inner sep=0pt] at (449.3,434.8) {\textarabic{٤}};
-\node[font=\tiny, inner sep=0pt] at (467.6,434.8) {\EN{17/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,434.8) {\EN{20/10}};
-\node[font=\tiny, inner sep=0pt] at (507.3,434.8) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,424.5) {\textarabic{٢.١.٣}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,424.5) {\textarabic{مستودع الشفرة ومعايير الجودة}};
-\node[font=\tiny, inner sep=0pt] at (449.3,424.5) {\textarabic{٣}};
-\node[font=\tiny, inner sep=0pt] at (467.6,424.5) {\EN{19/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,424.5) {\EN{21/10}};
-\node[font=\tiny, inner sep=0pt] at (507.3,424.5) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,414.3) {\textarabic{٢.١.٤}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,414.3) {\textarabic{تنزيل النماذج واختبار ملاءمتها}};
-\node[font=\tiny, inner sep=0pt] at (449.3,414.3) {\textarabic{٣}};
-\node[font=\tiny, inner sep=0pt] at (467.6,414.3) {\EN{20/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,414.3) {\EN{22/10}};
-\node[font=\tiny, inner sep=0pt] at (507.3,414.3) {\EN{AI}};
-\node[font=\tiny, inner sep=0pt] at (304.8,404.1) {\textarabic{٢.١.٥}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,404.1) {\textarabic{بيئة التطبيق والبيانات الاصطناعية}};
-\node[font=\tiny, inner sep=0pt] at (449.3,404.1) {\textarabic{٢}};
-\node[font=\tiny, inner sep=0pt] at (467.6,404.1) {\EN{21/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,404.1) {\EN{22/10}};
-\node[font=\tiny, inner sep=0pt] at (507.3,404.1) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,393.9) {\textarabic{٢.٢}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,393.9) {\textbf{\textarabic{حزمة الفصل الرابع — تصميم النظام}}};
-\node[font=\tiny, inner sep=0pt] at (449.3,393.9) {\textarabic{٢٣}};
-\node[font=\tiny, inner sep=0pt] at (467.6,393.9) {\EN{23/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,393.9) {\EN{14/11}};
-\node[font=\tiny, inner sep=0pt] at (507.3,393.9) {\textarabic{متعدد}};
-\node[font=\tiny, inner sep=0pt] at (304.8,383.6) {\textarabic{٢.٢.١}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,383.6) {\textarabic{المعمارية العامة متعددة الوكلاء}};
-\node[font=\tiny, inner sep=0pt] at (449.3,383.6) {\textarabic{٥}};
-\node[font=\tiny, inner sep=0pt] at (467.6,383.6) {\EN{23/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,383.6) {\EN{27/10}};
+\draw[gray!32, line width=0.3pt] (0,-0.0) -- (517.8,-0.0);
+\draw[kauprimary!70, line width=0.6pt] (0,441.2) -- (517.8,441.2);
+\draw[kauprimary!35, line width=0.4pt] (0,429.6) -- (293.8,429.6);
+\draw[gray!35, line width=0.3pt] (315.8,0) -- (315.8,419.4);
+\draw[kauprimary!55, line width=0.4pt] (315.8,419.4) -- (315.8,441.2);
+\draw[gray!35, line width=0.3pt] (440.8,0) -- (440.8,419.4);
+\draw[kauprimary!55, line width=0.4pt] (440.8,419.4) -- (440.8,441.2);
+\draw[gray!35, line width=0.3pt] (457.8,0) -- (457.8,419.4);
+\draw[kauprimary!55, line width=0.4pt] (457.8,419.4) -- (457.8,441.2);
+\draw[gray!35, line width=0.3pt] (477.3,0) -- (477.3,419.4);
+\draw[kauprimary!55, line width=0.4pt] (477.3,419.4) -- (477.3,441.2);
+\draw[gray!35, line width=0.3pt] (496.8,0) -- (496.8,419.4);
+\draw[kauprimary!55, line width=0.4pt] (496.8,419.4) -- (496.8,441.2);
+\draw[kauprimary!60, line width=0.65pt] (293.8,0) -- (293.8,441.2);
+\draw[kauprimary!70, line width=0.8pt] (0,0) rectangle (517.8,454.0);
+\node[font=\scriptsize\bfseries, text=white, inner sep=0pt] at (258.9,447.6) {\textarabic{مشروع التخرج 2 — المرحلتان الثانية والثالثة: التنفيذ الفعلي والاختبار والتسليم النهائي}};
+\node[font=\tiny\bfseries, text=kauprimary, inner sep=0pt] at (271.6,435.4) {\textarabic{أكتوبر 2026}};
+\node[font=\tiny\bfseries, text=kauprimary, inner sep=0pt] at (204.8,435.4) {\textarabic{نوفمبر}};
+\node[font=\tiny\bfseries, text=kauprimary, inner sep=0pt] at (114.3,435.4) {\textarabic{ديسمبر}};
+\node[font=\tiny\bfseries, text=kauprimary, inner sep=0pt] at (34.1,435.4) {\textarabic{يناير 2027}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (280.4,424.5) {\textarabic{١}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (259.7,424.5) {\textarabic{٢}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (238.9,424.5) {\textarabic{٣}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (218.1,424.5) {\textarabic{٤}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (197.3,424.5) {\textarabic{٥}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (176.6,424.5) {\textarabic{٦}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (155.8,424.5) {\textarabic{٧}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (135.0,424.5) {\textarabic{٨}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (114.2,424.5) {\textarabic{٩}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (93.5,424.5) {\textarabic{١٠}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (72.7,424.5) {\textarabic{١١}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (51.9,424.5) {\textarabic{١٢}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (31.1,424.5) {\textarabic{١٣}};
+\node[font=\tiny, text=kaudark, inner sep=0pt] at (10.4,424.5) {\textarabic{١٤}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (304.8,430.3) {\textarabic{الرمز}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,430.3) {\textarabic{المهمة}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (449.3,430.3) {\textarabic{الأيام}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (467.6,430.3) {\textarabic{البداية}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (487.1,430.3) {\textarabic{النهاية}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (507.3,430.3) {\textarabic{المسؤول}};
+\node[font=\tiny, inner sep=0pt] at (304.8,414.3) {\textarabic{٢.١}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,414.3) {\textbf{\textarabic{حزمة التهيئة التقنية والتأسيس (د٠)}}};
+\node[font=\tiny, inner sep=0pt] at (449.3,414.3) {\textarabic{٢٧}};
+\node[font=\tiny, inner sep=0pt] at (467.6,414.3) {\EN{17/10}};
+\node[font=\tiny, inner sep=0pt] at (487.1,414.3) {\EN{12/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,414.3) {\textarabic{الفريق}};
+\node[font=\tiny, inner sep=0pt] at (304.8,404.0) {\textarabic{٢.١.١}};
+\node[font=\tiny, inner sep=0pt] at (378.3,404.0) {\textarabic{استيعاب ملاحظات المناقشة الأولى}};
+\node[font=\tiny, inner sep=0pt] at (449.3,404.0) {\textarabic{٢}};
+\node[font=\tiny, inner sep=0pt] at (467.6,404.0) {\EN{17/10}};
+\node[font=\tiny, inner sep=0pt] at (487.1,404.0) {\EN{18/10}};
+\node[font=\tiny, inner sep=0pt] at (507.3,404.0) {\EN{TM}};
+\node[font=\tiny, inner sep=0pt] at (304.8,393.8) {\textarabic{٢.١.٢}};
+\node[font=\tiny, inner sep=0pt] at (378.3,393.8) {\textarabic{الحاويات والقاعدة التجريبية الموحدة}};
+\node[font=\tiny, inner sep=0pt] at (449.3,393.8) {\textarabic{٢١}};
+\node[font=\tiny, inner sep=0pt] at (467.6,393.8) {\EN{17/10}};
+\node[font=\tiny, inner sep=0pt] at (487.1,393.8) {\EN{06/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,393.8) {\EN{DA}};
+\node[font=\tiny, inner sep=0pt] at (304.8,383.6) {\textarabic{٢.١.٣}};
+\node[font=\tiny, inner sep=0pt] at (378.3,383.6) {\textarabic{مستودع الشفرة وعقود SSE وCI الحي}};
+\node[font=\tiny, inner sep=0pt] at (449.3,383.6) {\textarabic{١٩}};
+\node[font=\tiny, inner sep=0pt] at (467.6,383.6) {\EN{19/10}};
+\node[font=\tiny, inner sep=0pt] at (487.1,383.6) {\EN{06/11}};
 \node[font=\tiny, inner sep=0pt] at (507.3,383.6) {\EN{AI}};
-\node[font=\tiny, inner sep=0pt] at (304.8,373.4) {\textarabic{٢.٢.٢}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,373.4) {\textarabic{قواعد البيانات العلائقية والمتجهية}};
-\node[font=\tiny, inner sep=0pt] at (449.3,373.4) {\textarabic{٥}};
-\node[font=\tiny, inner sep=0pt] at (467.6,373.4) {\EN{27/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,373.4) {\EN{31/10}};
-\node[font=\tiny, inner sep=0pt] at (507.3,373.4) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,363.2) {\textarabic{٢.٢.٣}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,363.2) {\textarabic{الواجهات ولوحة التحكم الإدارية}};
-\node[font=\tiny, inner sep=0pt] at (449.3,363.2) {\textarabic{٥}};
-\node[font=\tiny, inner sep=0pt] at (467.6,363.2) {\EN{31/10}};
-\node[font=\tiny, inner sep=0pt] at (487.1,363.2) {\EN{04/11}};
-\node[font=\tiny, inner sep=0pt] at (507.3,363.2) {\EN{FE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,352.9) {\textarabic{٢.٢.٤}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,352.9) {\textarabic{مخططات التدفق والتتابع والكيانات}};
-\node[font=\tiny, inner sep=0pt] at (449.3,352.9) {\textarabic{٥}};
-\node[font=\tiny, inner sep=0pt] at (467.6,352.9) {\EN{03/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,352.9) {\EN{07/11}};
-\node[font=\tiny, inner sep=0pt] at (507.3,352.9) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,342.7) {\textarabic{٢.٢.٥}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,342.7) {\textarabic{واجهات برمجة التطبيقات ومواصفاتها}};
-\node[font=\tiny, inner sep=0pt] at (449.3,342.7) {\textarabic{٤}};
-\node[font=\tiny, inner sep=0pt] at (467.6,342.7) {\EN{06/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,342.7) {\EN{09/11}};
-\node[font=\tiny, inner sep=0pt] at (507.3,342.7) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,332.5) {\textarabic{٢.٢.٦}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,332.5) {\textarabic{إطار الأمان والصلاحيات}};
-\node[font=\tiny, inner sep=0pt] at (449.3,332.5) {\textarabic{٤}};
-\node[font=\tiny, inner sep=0pt] at (467.6,332.5) {\EN{09/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,332.5) {\EN{12/11}};
-\node[font=\tiny, inner sep=0pt] at (507.3,332.5) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,322.2) {\textarabic{٢.٢.٧}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,322.2) {\textarabic{مراجعة الفصل الرابع واعتماده}};
-\node[font=\tiny, inner sep=0pt] at (449.3,322.2) {\textarabic{٣}};
-\node[font=\tiny, inner sep=0pt] at (467.6,322.2) {\EN{12/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,322.2) {\EN{14/11}};
-\node[font=\tiny, inner sep=0pt] at (507.3,322.2) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,312.0) {\textarabic{٢.٣}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,312.0) {\textbf{\textarabic{حزمة الفصل الخامس — التنفيذ والتطوير}}};
-\node[font=\tiny, inner sep=0pt] at (449.3,312.0) {\textarabic{٣٠}};
-\node[font=\tiny, inner sep=0pt] at (467.6,312.0) {\EN{15/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,312.0) {\EN{14/12}};
-\node[font=\tiny, inner sep=0pt] at (507.3,312.0) {\textarabic{متعدد}};
-\node[font=\tiny, inner sep=0pt] at (304.8,301.8) {\textarabic{٢.٣.١}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,301.8) {\textarabic{د١: بناء وكيل استعلام قواعد البيانات}};
-\node[font=\tiny, inner sep=0pt] at (449.3,301.8) {\textarabic{٨}};
-\node[font=\tiny, inner sep=0pt] at (467.6,301.8) {\EN{15/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,301.8) {\EN{22/11}};
-\node[font=\tiny, inner sep=0pt] at (507.3,301.8) {\EN{AI}};
-\node[font=\tiny, inner sep=0pt] at (304.8,291.6) {\textarabic{٢.٣.٢}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,291.6) {\textarabic{د٢: بناء وكيل البحث في المستندات واللوائح}};
-\node[font=\tiny, inner sep=0pt] at (449.3,291.6) {\textarabic{٨}};
-\node[font=\tiny, inner sep=0pt] at (467.6,291.6) {\EN{23/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,291.6) {\EN{30/11}};
-\node[font=\tiny, inner sep=0pt] at (507.3,291.6) {\EN{AI}};
-\node[font=\tiny, inner sep=0pt] at (304.8,281.3) {\textarabic{٢.٣.٣}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,281.3) {\textarabic{د٣: دمج الوكلاء وبناء الواجهة الأمامية}};
-\node[font=\tiny, inner sep=0pt] at (449.3,281.3) {\textarabic{٨}};
-\node[font=\tiny, inner sep=0pt] at (467.6,281.3) {\EN{01/12}};
-\node[font=\tiny, inner sep=0pt] at (487.1,281.3) {\EN{08/12}};
-\node[font=\tiny, inner sep=0pt] at (507.3,281.3) {\EN{FE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,271.1) {\textarabic{٢.٣.٤}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,271.1) {\textarabic{وكلاء التحليل والتقارير — موازٍ}};
-\node[font=\tiny, inner sep=0pt] at (449.3,271.1) {\textarabic{١٨}};
-\node[font=\tiny, inner sep=0pt] at (467.6,271.1) {\EN{15/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,271.1) {\EN{02/12}};
-\node[font=\tiny, inner sep=0pt] at (507.3,271.1) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,260.9) {\textarabic{٢.٣.٥}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,260.9) {\textarabic{التهيئة الذكية للربط والفهرسة — موازٍ}};
-\node[font=\tiny, inner sep=0pt] at (449.3,260.9) {\textarabic{١٥}};
-\node[font=\tiny, inner sep=0pt] at (467.6,260.9) {\EN{24/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,260.9) {\EN{08/12}};
-\node[font=\tiny, inner sep=0pt] at (507.3,260.9) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,250.6) {\textarabic{٢.٣.٦}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,250.6) {\textarabic{سجل التدقيق والصلاحيات — موازٍ}};
-\node[font=\tiny, inner sep=0pt] at (449.3,250.6) {\textarabic{١٤}};
-\node[font=\tiny, inner sep=0pt] at (467.6,250.6) {\EN{01/12}};
-\node[font=\tiny, inner sep=0pt] at (487.1,250.6) {\EN{14/12}};
-\node[font=\tiny, inner sep=0pt] at (507.3,250.6) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,240.4) {\textarabic{٢.٣.٧}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,240.4) {\textarabic{اختبارات الوحدة والتكامل المستمرة}};
-\node[font=\tiny, inner sep=0pt] at (449.3,240.4) {\textarabic{٣٠}};
-\node[font=\tiny, inner sep=0pt] at (467.6,240.4) {\EN{15/11}};
-\node[font=\tiny, inner sep=0pt] at (487.1,240.4) {\EN{14/12}};
+\node[font=\tiny, inner sep=0pt] at (304.8,373.3) {\textarabic{٢.١.٤}};
+\node[font=\tiny, inner sep=0pt] at (378.3,373.3) {\textarabic{مصنع النماذج ومزوّد mock والحوكمة}};
+\node[font=\tiny, inner sep=0pt] at (449.3,373.3) {\textarabic{٢٤}};
+\node[font=\tiny, inner sep=0pt] at (467.6,373.3) {\EN{20/10}};
+\node[font=\tiny, inner sep=0pt] at (487.1,373.3) {\EN{12/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,373.3) {\EN{AI}};
+\node[font=\tiny, inner sep=0pt] at (304.8,363.1) {\textarabic{٢.٢}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,363.1) {\textbf{\textarabic{حزمة الفصل الرابع — تصميم النظام}}};
+\node[font=\tiny, inner sep=0pt] at (449.3,363.1) {\textarabic{٢٣}};
+\node[font=\tiny, inner sep=0pt] at (467.6,363.1) {\EN{23/10}};
+\node[font=\tiny, inner sep=0pt] at (487.1,363.1) {\EN{14/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,363.1) {\textarabic{متعدد}};
+\node[font=\tiny, inner sep=0pt] at (304.8,352.9) {\textarabic{٢.٢.١}};
+\node[font=\tiny, inner sep=0pt] at (378.3,352.9) {\textarabic{المعمارية العامة ومنظومة الوكلاء}};
+\node[font=\tiny, inner sep=0pt] at (449.3,352.9) {\textarabic{١٣}};
+\node[font=\tiny, inner sep=0pt] at (467.6,352.9) {\EN{23/10}};
+\node[font=\tiny, inner sep=0pt] at (487.1,352.9) {\EN{04/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,352.9) {\EN{AI}};
+\node[font=\tiny, inner sep=0pt] at (304.8,342.7) {\textarabic{٢.٢.٢}};
+\node[font=\tiny, inner sep=0pt] at (378.3,342.7) {\textarabic{العروض الذكية ومخطط التخزين}};
+\node[font=\tiny, inner sep=0pt] at (449.3,342.7) {\textarabic{١٦}};
+\node[font=\tiny, inner sep=0pt] at (467.6,342.7) {\EN{27/10}};
+\node[font=\tiny, inner sep=0pt] at (487.1,342.7) {\EN{11/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,342.7) {\EN{DA}};
+\node[font=\tiny, inner sep=0pt] at (304.8,332.4) {\textarabic{٢.٢.٣}};
+\node[font=\tiny, inner sep=0pt] at (378.3,332.4) {\textarabic{الواجهات ولوحة التحكم الإدارية}};
+\node[font=\tiny, inner sep=0pt] at (449.3,332.4) {\textarabic{٩}};
+\node[font=\tiny, inner sep=0pt] at (467.6,332.4) {\EN{31/10}};
+\node[font=\tiny, inner sep=0pt] at (487.1,332.4) {\EN{08/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,332.4) {\EN{FE}};
+\node[font=\tiny, inner sep=0pt] at (304.8,322.2) {\textarabic{٢.٢.٤}};
+\node[font=\tiny, inner sep=0pt] at (378.3,322.2) {\textarabic{مصفوفة التتبع والمخططات}};
+\node[font=\tiny, inner sep=0pt] at (449.3,322.2) {\textarabic{٨}};
+\node[font=\tiny, inner sep=0pt] at (467.6,322.2) {\EN{03/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,322.2) {\EN{10/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,322.2) {\EN{QA}};
+\node[font=\tiny, inner sep=0pt] at (304.8,312.0) {\textarabic{٢.٢.٥}};
+\node[font=\tiny, inner sep=0pt] at (378.3,312.0) {\textarabic{واجهات برمجة التطبيقات (APIs)}};
+\node[font=\tiny, inner sep=0pt] at (449.3,312.0) {\textarabic{٧}};
+\node[font=\tiny, inner sep=0pt] at (467.6,312.0) {\EN{06/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,312.0) {\EN{12/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,312.0) {\EN{AI}};
+\node[font=\tiny, inner sep=0pt] at (304.8,301.7) {\textarabic{٢.٢.٦}};
+\node[font=\tiny, inner sep=0pt] at (378.3,301.7) {\textarabic{إطار الأمان والصلاحيات والتدقيق}};
+\node[font=\tiny, inner sep=0pt] at (449.3,301.7) {\textarabic{٤}};
+\node[font=\tiny, inner sep=0pt] at (467.6,301.7) {\EN{09/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,301.7) {\EN{12/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,301.7) {\EN{BE}};
+\node[font=\tiny, inner sep=0pt] at (304.8,291.5) {\textarabic{٢.٢.٧}};
+\node[font=\tiny, inner sep=0pt] at (378.3,291.5) {\textarabic{مراجعة الفصل الرابع واعتماده}};
+\node[font=\tiny, inner sep=0pt] at (449.3,291.5) {\textarabic{٣}};
+\node[font=\tiny, inner sep=0pt] at (467.6,291.5) {\EN{12/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,291.5) {\EN{14/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,291.5) {\EN{TM}};
+\node[font=\tiny, inner sep=0pt] at (304.8,281.3) {\textarabic{٢.٣}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,281.3) {\textbf{\textarabic{حزمة الفصل الخامس — التنفيذ والتطوير}}};
+\node[font=\tiny, inner sep=0pt] at (449.3,281.3) {\textarabic{٤٤}};
+\node[font=\tiny, inner sep=0pt] at (467.6,281.3) {\EN{12/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,281.3) {\EN{25/12}};
+\node[font=\tiny, inner sep=0pt] at (507.3,281.3) {\textarabic{متعدد}};
+\node[font=\tiny, inner sep=0pt] at (304.8,271.0) {\textarabic{٢.٣.١}};
+\node[font=\tiny, inner sep=0pt] at (378.3,271.0) {\textarabic{د١: وكيل SQL والواجهة والتقييم (v0.1.1)}};
+\node[font=\tiny, inner sep=0pt] at (449.3,271.0) {\textarabic{١٥}};
+\node[font=\tiny, inner sep=0pt] at (467.6,271.0) {\EN{12/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,271.0) {\EN{26/11}};
+\node[font=\tiny, inner sep=0pt] at (507.3,271.0) {\EN{DA}};
+\node[font=\tiny, inner sep=0pt] at (304.8,260.8) {\textarabic{٢.٣.٢}};
+\node[font=\tiny, inner sep=0pt] at (378.3,260.8) {\textarabic{التهيئة الذكية والمصادقة (v2.0–2.1)}};
+\node[font=\tiny, inner sep=0pt] at (449.3,260.8) {\textarabic{٩}};
+\node[font=\tiny, inner sep=0pt] at (467.6,260.8) {\EN{27/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,260.8) {\EN{05/12}};
+\node[font=\tiny, inner sep=0pt] at (507.3,260.8) {\EN{BE}};
+\node[font=\tiny, inner sep=0pt] at (304.8,250.6) {\textarabic{٢.٣.٣}};
+\node[font=\tiny, inner sep=0pt] at (378.3,250.6) {\textarabic{د٢: وكيل RAG وتوحيد pgvector (v2.3)}};
+\node[font=\tiny, inner sep=0pt] at (449.3,250.6) {\textarabic{٨}};
+\node[font=\tiny, inner sep=0pt] at (467.6,250.6) {\EN{05/12}};
+\node[font=\tiny, inner sep=0pt] at (487.1,250.6) {\EN{12/12}};
+\node[font=\tiny, inner sep=0pt] at (507.3,250.6) {\EN{DA}};
+\node[font=\tiny, inner sep=0pt] at (304.8,240.4) {\textarabic{٢.٣.٤}};
+\node[font=\tiny, inner sep=0pt] at (378.3,240.4) {\textarabic{د٣: المحلل والتقارير وRBAC والتدقيق}};
+\node[font=\tiny, inner sep=0pt] at (449.3,240.4) {\textarabic{٩}};
+\node[font=\tiny, inner sep=0pt] at (467.6,240.4) {\EN{15/12}};
+\node[font=\tiny, inner sep=0pt] at (487.1,240.4) {\EN{23/12}};
 \node[font=\tiny, inner sep=0pt] at (507.3,240.4) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,230.2) {\textarabic{٢.٣.٨}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,230.2) {\textarabic{د٤: الاختبار الشامل وضبط الأداء والنشر}};
-\node[font=\tiny, inner sep=0pt] at (449.3,230.2) {\textarabic{٦}};
-\node[font=\tiny, inner sep=0pt] at (467.6,230.2) {\EN{09/12}};
-\node[font=\tiny, inner sep=0pt] at (487.1,230.2) {\EN{14/12}};
-\node[font=\tiny, inner sep=0pt] at (507.3,230.2) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,219.9) {\textarabic{٢.٣.٩}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,219.9) {\textarabic{مراجعة الفصل الخامس واعتماده}};
-\node[font=\tiny, inner sep=0pt] at (449.3,219.9) {\textarabic{٣}};
-\node[font=\tiny, inner sep=0pt] at (467.6,219.9) {\EN{12/12}};
-\node[font=\tiny, inner sep=0pt] at (487.1,219.9) {\EN{14/12}};
-\node[font=\tiny, inner sep=0pt] at (507.3,219.9) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,209.7) {\textarabic{٢.٤}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,209.7) {\textbf{\textarabic{حزمة الفصل السادس — الاختبار والنتائج}}};
-\node[font=\tiny, inner sep=0pt] at (449.3,209.7) {\textarabic{٢٩}};
-\node[font=\tiny, inner sep=0pt] at (467.6,209.7) {\EN{15/12}};
-\node[font=\tiny, inner sep=0pt] at (487.1,209.7) {\EN{12/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,209.7) {\textarabic{متعدد}};
-\node[font=\tiny, inner sep=0pt] at (304.8,199.5) {\textarabic{٢.٤.١}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,199.5) {\textarabic{اختبار دقة التحويل وزمن الاستجابة}};
-\node[font=\tiny, inner sep=0pt] at (449.3,199.5) {\textarabic{٧}};
-\node[font=\tiny, inner sep=0pt] at (467.6,199.5) {\EN{15/12}};
-\node[font=\tiny, inner sep=0pt] at (487.1,199.5) {\EN{21/12}};
-\node[font=\tiny, inner sep=0pt] at (507.3,199.5) {\EN{AI}};
-\node[font=\tiny, inner sep=0pt] at (304.8,189.3) {\textarabic{٢.٤.٢}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,189.3) {\textarabic{جودة الاسترجاع والإسناد بالمقاييس}};
-\node[font=\tiny, inner sep=0pt] at (449.3,189.3) {\textarabic{٧}};
-\node[font=\tiny, inner sep=0pt] at (467.6,189.3) {\EN{22/12}};
-\node[font=\tiny, inner sep=0pt] at (487.1,189.3) {\EN{28/12}};
-\node[font=\tiny, inner sep=0pt] at (507.3,189.3) {\EN{AI}};
-\node[font=\tiny, inner sep=0pt] at (304.8,179.0) {\textarabic{٢.٤.٣}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,179.0) {\textarabic{اختبار الحمل والتحمل}};
-\node[font=\tiny, inner sep=0pt] at (449.3,179.0) {\textarabic{٦}};
-\node[font=\tiny, inner sep=0pt] at (467.6,179.0) {\EN{29/12}};
-\node[font=\tiny, inner sep=0pt] at (487.1,179.0) {\EN{03/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,179.0) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,168.8) {\textarabic{٢.٤.٤}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,168.8) {\textarabic{اختبار الأمان والصلاحيات}};
-\node[font=\tiny, inner sep=0pt] at (449.3,168.8) {\textarabic{٧}};
-\node[font=\tiny, inner sep=0pt] at (467.6,168.8) {\EN{30/12}};
-\node[font=\tiny, inner sep=0pt] at (487.1,168.8) {\EN{05/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,168.8) {\EN{BE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,158.6) {\textarabic{٢.٤.٥}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,158.6) {\textarabic{اختبار قبول المستخدمين}};
-\node[font=\tiny, inner sep=0pt] at (449.3,158.6) {\textarabic{٥}};
-\node[font=\tiny, inner sep=0pt] at (467.6,158.6) {\EN{04/01}};
-\node[font=\tiny, inner sep=0pt] at (487.1,158.6) {\EN{08/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,158.6) {\EN{FE}};
-\node[font=\tiny, inner sep=0pt] at (304.8,148.3) {\textarabic{٢.٤.٦}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,148.3) {\textarabic{تجميع النتائج وصياغة الفصل السادس}};
+\node[font=\tiny, inner sep=0pt] at (304.8,230.1) {\textarabic{٢.٣.٥}};
+\node[font=\tiny, inner sep=0pt] at (378.3,230.1) {\textarabic{د٤: معالج /setup وAEAD وإعادة الواجهة}};
+\node[font=\tiny, inner sep=0pt] at (449.3,230.1) {\textarabic{٢}};
+\node[font=\tiny, inner sep=0pt] at (467.6,230.1) {\EN{24/12}};
+\node[font=\tiny, inner sep=0pt] at (487.1,230.1) {\EN{25/12}};
+\node[font=\tiny, inner sep=0pt] at (507.3,230.1) {\EN{AI}};
+\node[font=\tiny, inner sep=0pt] at (304.8,219.9) {\textarabic{٢.٣.٦}};
+\node[font=\tiny, inner sep=0pt] at (378.3,219.9) {\textarabic{تطوير وتكامل الواجهة الأمامية RTL}};
+\node[font=\tiny, inner sep=0pt] at (449.3,219.9) {\textarabic{٤١}};
+\node[font=\tiny, inner sep=0pt] at (467.6,219.9) {\EN{15/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,219.9) {\EN{25/12}};
+\node[font=\tiny, inner sep=0pt] at (507.3,219.9) {\EN{FE}};
+\node[font=\tiny, inner sep=0pt] at (304.8,209.7) {\textarabic{٢.٣.٧}};
+\node[font=\tiny, inner sep=0pt] at (378.3,209.7) {\textarabic{الاختبارات الآلية ومجموعة التقييم (58)}};
+\node[font=\tiny, inner sep=0pt] at (449.3,209.7) {\textarabic{٤٤}};
+\node[font=\tiny, inner sep=0pt] at (467.6,209.7) {\EN{12/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,209.7) {\EN{25/12}};
+\node[font=\tiny, inner sep=0pt] at (507.3,209.7) {\EN{QA}};
+\node[font=\tiny, inner sep=0pt] at (304.8,199.4) {\textarabic{٢.٣.٨}};
+\node[font=\tiny, inner sep=0pt] at (378.3,199.4) {\textarabic{النشر السحابي الحي (Vercel + Neon)}};
+\node[font=\tiny, inner sep=0pt] at (449.3,199.4) {\textarabic{٣٠}};
+\node[font=\tiny, inner sep=0pt] at (467.6,199.4) {\EN{26/11}};
+\node[font=\tiny, inner sep=0pt] at (487.1,199.4) {\EN{25/12}};
+\node[font=\tiny, inner sep=0pt] at (507.3,199.4) {\EN{AI}};
+\node[font=\tiny, inner sep=0pt] at (304.8,189.2) {\textarabic{٢.٤}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,189.2) {\textbf{\textarabic{حزمة الفصل السادس — الاختبار والنتائج}}};
+\node[font=\tiny, inner sep=0pt] at (449.3,189.2) {\textarabic{١٨}};
+\node[font=\tiny, inner sep=0pt] at (467.6,189.2) {\EN{26/12}};
+\node[font=\tiny, inner sep=0pt] at (487.1,189.2) {\EN{12/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,189.2) {\textarabic{متعدد}};
+\node[font=\tiny, inner sep=0pt] at (304.8,179.0) {\textarabic{٢.٤.١}};
+\node[font=\tiny, inner sep=0pt] at (378.3,179.0) {\textarabic{قياس دقة SQL وأمانة RAG والكمون}};
+\node[font=\tiny, inner sep=0pt] at (449.3,179.0) {\textarabic{٧}};
+\node[font=\tiny, inner sep=0pt] at (467.6,179.0) {\EN{26/12}};
+\node[font=\tiny, inner sep=0pt] at (487.1,179.0) {\EN{01/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,179.0) {\EN{QA}};
+\node[font=\tiny, inner sep=0pt] at (304.8,168.7) {\textarabic{٢.٤.٢}};
+\node[font=\tiny, inner sep=0pt] at (378.3,168.7) {\textarabic{اختبار الأمان والصلاحيات والحمل}};
+\node[font=\tiny, inner sep=0pt] at (449.3,168.7) {\textarabic{٧}};
+\node[font=\tiny, inner sep=0pt] at (467.6,168.7) {\EN{29/12}};
+\node[font=\tiny, inner sep=0pt] at (487.1,168.7) {\EN{04/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,168.7) {\EN{BE}};
+\node[font=\tiny, inner sep=0pt] at (304.8,158.5) {\textarabic{٢.٤.٣}};
+\node[font=\tiny, inner sep=0pt] at (378.3,158.5) {\textarabic{اختبار قبول المستخدمين (UAT)}};
+\node[font=\tiny, inner sep=0pt] at (449.3,158.5) {\textarabic{٥}};
+\node[font=\tiny, inner sep=0pt] at (467.6,158.5) {\EN{04/01}};
+\node[font=\tiny, inner sep=0pt] at (487.1,158.5) {\EN{08/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,158.5) {\EN{FE}};
+\node[font=\tiny, inner sep=0pt] at (304.8,148.3) {\textarabic{٢.٤.٤}};
+\node[font=\tiny, inner sep=0pt] at (378.3,148.3) {\textarabic{تجميع النتائج وصياغة الفصل السادس}};
 \node[font=\tiny, inner sep=0pt] at (449.3,148.3) {\textarabic{٦}};
 \node[font=\tiny, inner sep=0pt] at (467.6,148.3) {\EN{05/01}};
 \node[font=\tiny, inner sep=0pt] at (487.1,148.3) {\EN{10/01}};
 \node[font=\tiny, inner sep=0pt] at (507.3,148.3) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,138.1) {\textarabic{٢.٤.٧}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,138.1) {\textarabic{مراجعة الفصل السادس واعتماده}};
+\node[font=\tiny, inner sep=0pt] at (304.8,138.1) {\textarabic{٢.٤.٥}};
+\node[font=\tiny, inner sep=0pt] at (378.3,138.1) {\textarabic{مراجعة الفصل السادس واعتماده}};
 \node[font=\tiny, inner sep=0pt] at (449.3,138.1) {\textarabic{٣}};
 \node[font=\tiny, inner sep=0pt] at (467.6,138.1) {\EN{10/01}};
 \node[font=\tiny, inner sep=0pt] at (487.1,138.1) {\EN{12/01}};
 \node[font=\tiny, inner sep=0pt] at (507.3,138.1) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,127.9) {\textarabic{٢.٥}};
-\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,127.9) {\textbf{\textarabic{حزمة الفصل السابع — الخاتمة}}};
-\node[font=\tiny, inner sep=0pt] at (449.3,127.9) {\textarabic{١٢}};
-\node[font=\tiny, inner sep=0pt] at (467.6,127.9) {\EN{01/01}};
-\node[font=\tiny, inner sep=0pt] at (487.1,127.9) {\EN{12/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,127.9) {\textarabic{الفريق}};
+\node[font=\tiny, inner sep=0pt] at (304.8,127.8) {\textarabic{٢.٥}};
+\node[font=\tiny\bfseries, inner sep=0pt] at (378.3,127.8) {\textbf{\textarabic{حزمة الفصل السابع — الخاتمة}}};
+\node[font=\tiny, inner sep=0pt] at (449.3,127.8) {\textarabic{١٢}};
+\node[font=\tiny, inner sep=0pt] at (467.6,127.8) {\EN{01/01}};
+\node[font=\tiny, inner sep=0pt] at (487.1,127.8) {\EN{12/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,127.8) {\textarabic{الفريق}};
 \node[font=\tiny, inner sep=0pt] at (304.8,117.6) {\textarabic{٢.٥.١}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,117.6) {\textarabic{الخاتمة وملخص تحقيق الأهداف}};
+\node[font=\tiny, inner sep=0pt] at (378.3,117.6) {\textarabic{الخاتمة وملخص تحقيق الأهداف}};
 \node[font=\tiny, inner sep=0pt] at (449.3,117.6) {\textarabic{٤}};
 \node[font=\tiny, inner sep=0pt] at (467.6,117.6) {\EN{01/01}};
 \node[font=\tiny, inner sep=0pt] at (487.1,117.6) {\EN{04/01}};
 \node[font=\tiny, inner sep=0pt] at (507.3,117.6) {\EN{AI}};
 \node[font=\tiny, inner sep=0pt] at (304.8,107.4) {\textarabic{٢.٥.٢}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,107.4) {\textarabic{المساهمات والقيود التنفيذية}};
+\node[font=\tiny, inner sep=0pt] at (378.3,107.4) {\textarabic{المساهمات والقيود التنفيذية}};
 \node[font=\tiny, inner sep=0pt] at (449.3,107.4) {\textarabic{٣}};
 \node[font=\tiny, inner sep=0pt] at (467.6,107.4) {\EN{04/01}};
 \node[font=\tiny, inner sep=0pt] at (487.1,107.4) {\EN{06/01}};
 \node[font=\tiny, inner sep=0pt] at (507.3,107.4) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,97.2) {\textarabic{٢.٥.٣}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,97.2) {\textarabic{التوصيات والأعمال المستقبلية}};
-\node[font=\tiny, inner sep=0pt] at (449.3,97.2) {\textarabic{٣}};
-\node[font=\tiny, inner sep=0pt] at (467.6,97.2) {\EN{06/01}};
-\node[font=\tiny, inner sep=0pt] at (487.1,97.2) {\EN{08/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,97.2) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,87.0) {\textarabic{٢.٥.٤}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,87.0) {\textarabic{مراجعة الفصل السابع واعتماده}};
-\node[font=\tiny, inner sep=0pt] at (449.3,87.0) {\textarabic{٣}};
-\node[font=\tiny, inner sep=0pt] at (467.6,87.0) {\EN{10/01}};
-\node[font=\tiny, inner sep=0pt] at (487.1,87.0) {\EN{12/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,87.0) {\EN{TM}};
+\node[font=\tiny, inner sep=0pt] at (304.8,97.1) {\textarabic{٢.٥.٣}};
+\node[font=\tiny, inner sep=0pt] at (378.3,97.1) {\textarabic{التوصيات والأعمال المستقبلية}};
+\node[font=\tiny, inner sep=0pt] at (449.3,97.1) {\textarabic{٣}};
+\node[font=\tiny, inner sep=0pt] at (467.6,97.1) {\EN{06/01}};
+\node[font=\tiny, inner sep=0pt] at (487.1,97.1) {\EN{08/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,97.1) {\EN{TM}};
+\node[font=\tiny, inner sep=0pt] at (304.8,86.9) {\textarabic{٢.٥.٤}};
+\node[font=\tiny, inner sep=0pt] at (378.3,86.9) {\textarabic{مراجعة الفصل السابع واعتماده}};
+\node[font=\tiny, inner sep=0pt] at (449.3,86.9) {\textarabic{٣}};
+\node[font=\tiny, inner sep=0pt] at (467.6,86.9) {\EN{10/01}};
+\node[font=\tiny, inner sep=0pt] at (487.1,86.9) {\EN{12/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,86.9) {\EN{TM}};
 \node[font=\tiny, inner sep=0pt] at (304.8,76.7) {\textarabic{٢.٦}};
 \node[font=\tiny\bfseries, inner sep=0pt] at (378.3,76.7) {\textbf{\textarabic{حزمة الإصدار النهائي والتسليم}}};
 \node[font=\tiny, inner sep=0pt] at (449.3,76.7) {\textarabic{٢٣}};
 \node[font=\tiny, inner sep=0pt] at (467.6,76.7) {\EN{01/01}};
 \node[font=\tiny, inner sep=0pt] at (487.1,76.7) {\EN{23/01}};
 \node[font=\tiny, inner sep=0pt] at (507.3,76.7) {\textarabic{الفريق}};
-\node[font=\tiny, inner sep=0pt] at (304.8,66.5) {\textarabic{٢.٦.١}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,66.5) {\textarabic{التدقيق الشامل للوثيقة النهائية}};
-\node[font=\tiny, inner sep=0pt] at (449.3,66.5) {\textarabic{٥}};
-\node[font=\tiny, inner sep=0pt] at (467.6,66.5) {\EN{01/01}};
-\node[font=\tiny, inner sep=0pt] at (487.1,66.5) {\EN{05/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,66.5) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,56.3) {\textarabic{٢.٦.٢}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,56.3) {\textarabic{إعداد البوستر العلمي}};
-\node[font=\tiny, inner sep=0pt] at (449.3,56.3) {\textarabic{٤}};
-\node[font=\tiny, inner sep=0pt] at (467.6,56.3) {\EN{04/01}};
-\node[font=\tiny, inner sep=0pt] at (487.1,56.3) {\EN{07/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,56.3) {\EN{FE}};
+\node[font=\tiny, inner sep=0pt] at (304.8,66.4) {\textarabic{٢.٦.١}};
+\node[font=\tiny, inner sep=0pt] at (378.3,66.4) {\textarabic{التدقيق الشامل للوثيقة النهائية}};
+\node[font=\tiny, inner sep=0pt] at (449.3,66.4) {\textarabic{٥}};
+\node[font=\tiny, inner sep=0pt] at (467.6,66.4) {\EN{01/01}};
+\node[font=\tiny, inner sep=0pt] at (487.1,66.4) {\EN{05/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,66.4) {\EN{TM}};
+\node[font=\tiny, inner sep=0pt] at (304.8,56.2) {\textarabic{٢.٦.٢}};
+\node[font=\tiny, inner sep=0pt] at (378.3,56.2) {\textarabic{إعداد البوستر العلمي}};
+\node[font=\tiny, inner sep=0pt] at (449.3,56.2) {\textarabic{٤}};
+\node[font=\tiny, inner sep=0pt] at (467.6,56.2) {\EN{04/01}};
+\node[font=\tiny, inner sep=0pt] at (487.1,56.2) {\EN{07/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,56.2) {\EN{FE}};
 \node[font=\tiny, inner sep=0pt] at (304.8,46.0) {\textarabic{٢.٦.٣}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,46.0) {\textarabic{إنتاج الفيديو التسويقي}};
+\node[font=\tiny, inner sep=0pt] at (378.3,46.0) {\textarabic{إنتاج الفيديو التسويقي}};
 \node[font=\tiny, inner sep=0pt] at (449.3,46.0) {\textarabic{٤}};
 \node[font=\tiny, inner sep=0pt] at (467.6,46.0) {\EN{06/01}};
 \node[font=\tiny, inner sep=0pt] at (487.1,46.0) {\EN{09/01}};
 \node[font=\tiny, inner sep=0pt] at (507.3,46.0) {\EN{FE}};
 \node[font=\tiny, inner sep=0pt] at (304.8,35.8) {\textarabic{٢.٦.٤}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,35.8) {\textarabic{التسليم النهائي الشامل للكلية}};
+\node[font=\tiny, inner sep=0pt] at (378.3,35.8) {\textarabic{التسليم النهائي الشامل للكلية}};
 \node[font=\tiny, inner sep=0pt] at (449.3,35.8) {\textarabic{٢}};
 \node[font=\tiny, inner sep=0pt] at (467.6,35.8) {\EN{08/01}};
 \node[font=\tiny, inner sep=0pt] at (487.1,35.8) {\EN{09/01}};
 \node[font=\tiny, inner sep=0pt] at (507.3,35.8) {\EN{TM}};
-\node[font=\tiny, inner sep=0pt] at (304.8,25.6) {\textarabic{٢.٦.٥}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,25.6) {\textarabic{العرض التقديمي النهائي والمحاكاة}};
-\node[font=\tiny, inner sep=0pt] at (449.3,25.6) {\textarabic{٦}};
-\node[font=\tiny, inner sep=0pt] at (467.6,25.6) {\EN{10/01}};
-\node[font=\tiny, inner sep=0pt] at (487.1,25.6) {\EN{15/01}};
-\node[font=\tiny, inner sep=0pt] at (507.3,25.6) {\EN{FE}};
+\node[font=\tiny, inner sep=0pt] at (304.8,25.5) {\textarabic{٢.٦.٥}};
+\node[font=\tiny, inner sep=0pt] at (378.3,25.5) {\textarabic{العرض التقديمي النهائي والمحاكاة}};
+\node[font=\tiny, inner sep=0pt] at (449.3,25.5) {\textarabic{٦}};
+\node[font=\tiny, inner sep=0pt] at (467.6,25.5) {\EN{10/01}};
+\node[font=\tiny, inner sep=0pt] at (487.1,25.5) {\EN{15/01}};
+\node[font=\tiny, inner sep=0pt] at (507.3,25.5) {\EN{FE}};
 \node[font=\tiny, inner sep=0pt] at (304.8,15.3) {\textarabic{٢.٦.٦}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,15.3) {\textarabic{المناقشة النهائية — بوابة الجودة الثانية}};
+\node[font=\tiny, inner sep=0pt] at (378.3,15.3) {\textarabic{المناقشة النهائية — بوابة الجودة الثانية}};
 \node[font=\tiny, inner sep=0pt] at (449.3,15.3) {\textarabic{٨}};
 \node[font=\tiny, inner sep=0pt] at (467.6,15.3) {\EN{16/01}};
 \node[font=\tiny, inner sep=0pt] at (487.1,15.3) {\EN{23/01}};
 \node[font=\tiny, inner sep=0pt] at (507.3,15.3) {\EN{TM}};
 \node[font=\tiny, inner sep=0pt] at (304.8,5.1) {\textarabic{٢.٦.٧}};
-\node[font=\scriptsize, inner sep=0pt] at (378.3,5.1) {\textarabic{الأرشفة الختامية للمشروع}};
+\node[font=\tiny, inner sep=0pt] at (378.3,5.1) {\textarabic{الأرشفة الختامية للمشروع}};
 \node[font=\tiny, inner sep=0pt] at (449.3,5.1) {\textarabic{٤}};
 \node[font=\tiny, inner sep=0pt] at (467.6,5.1) {\EN{20/01}};
 \node[font=\tiny, inner sep=0pt] at (487.1,5.1) {\EN{23/01}};
@@ -1420,41 +1394,36 @@
 \scriptsize
 \renewcommand{\arraystretch}{1.0}
 \begin{tabular}{c@{\hspace{3pt}}l@{\hspace{7pt}}c@{\hspace{3pt}}l@{\hspace{7pt}}c@{\hspace{3pt}}l}
-  \tikz\fill[ownerAI!55,draw=ownerAI] (0,0) rectangle (0.28,0.14); & الذكاء الاصطناعي (\EN{AI}) &
-  \tikz\fill[ownerBE!55,draw=ownerBE] (0,0) rectangle (0.28,0.14); & الخلفية وقواعد البيانات (\EN{BE}) &
-  \tikz\fill[ownerFE!45,draw=ownerFE] (0,0) rectangle (0.28,0.14); & الواجهة وتجربة المستخدم (\EN{FE}) \\[3pt]
-  \tikz\fill[ownerTM!50,draw=ownerTM] (0,0) rectangle (0.28,0.14); & الفريق كاملاً (\EN{TM}) &
+  \tikz\fill[ownerAI!55,draw=ownerAI] (0,0) rectangle (0.28,0.14); & القيادة والذكاء الاصطناعي (\EN{AI}) &
+  \tikz\fill[ownerDA!55,draw=ownerDA] (0,0) rectangle (0.28,0.14); & البيانات والوكلاء (\EN{DA}) &
+  \tikz\fill[ownerBE!55,draw=ownerBE] (0,0) rectangle (0.28,0.14); & الخلفية والأمان (\EN{BE}) \\[3pt]
+  \tikz\fill[ownerFE!45,draw=ownerFE] (0,0) rectangle (0.28,0.14); & الواجهة وتجربة المستخدم (\EN{FE}) &
+  \tikz\fill[ownerQA!55,draw=ownerQA] (0,0) rectangle (0.28,0.14); & الجودة والتقييم (\EN{QA}) &
+  \tikz\fill[ownerTM!50,draw=ownerTM] (0,0) rectangle (0.28,0.14); & الفريق كاملاً (\EN{TM}) \\[3pt]
   \tikz\fill[kaudark!90,draw=kaudark!90] (0,0.05) rectangle (0.4,0.11); & شريط الحزمة (الملخص) &
-  \tikz{\fill[kauaccent,draw=kauaccent!50!black] (0.13,0.26) -- (0.26,0.13) -- (0.13,0) -- (0,0.13) -- cycle;} & معلم رسمي بتاريخه الرسمي \\[3pt]
+  \tikz{\fill[kauaccent,draw=kauaccent!50!black] (0.13,0.26) -- (0.26,0.13) -- (0.13,0) -- (0,0.13) -- cycle;} & معلم رسمي بتاريخه الرسمي &
+  \tikz{\draw[-stealth,thick,kauprimary] (0,0.07) -- (0.4,0.07);} & سهم تبعية (المسار الحرج) \\[3pt]
   \tikz\fill[kauaccent!35,draw=kauaccent!70!black] (0,0) rectangle (0.28,0.14); & إعداد العرض والمحاكاة &
   \tikz\fill[kauaccent!75,draw=kauaccent!80!black] (0,0) rectangle (0.28,0.14); & أسبوع المناقشة النهائية &
-  \tikz{\draw[-stealth,thick,kauprimary] (0,0.07) -- (0.4,0.07);} & سهم تبعية (المسار الحرج) \\[3pt]
-  \tikz\fill[gray!40] (0,0.02) rectangle (0.3,0.13); & ظل عطلة نهاية الأسبوع &
-  \tikz{\draw[gray!45] (0.02,0) -- (0.02,0.16);} & بداية الأسبوع (الأحد) &
-  \tikz\fill[kauprimary!22,draw=kauprimary!55] (0,0) rectangle (0.3,0.14); & ترويسة لوحة البيانات \\
+  \tikz\fill[gray!40] (0,0.02) rectangle (0.3,0.13); & ظل عطلة نهاية الأسبوع \\
 \end{tabular}
 \end{center}
-  \caption[مخطط جانت التنفيذي لمشروع التخرج 2 (المرحلتان الثانية والثالثة)]{مخطط جانت التنفيذي لمشروع التخرج 2 — المرحلتان الثانية والثالثة (أكتوبر 2026 -- يناير 2027): لوحة موحَّدة لـ39 مهمة مع الدورات التطويرية الأربع والمعالم \EN{M8}--\EN{M13}.}
+  \caption[مخطط جانت التنفيذي لمشروع التخرج 2 (المرحلتان الثانية والثالثة)]{مخطط جانت التنفيذي المحدَّث لمشروع التخرج 2 — المرحلتان الثانية والثالثة (أكتوبر 2026 -- يناير 2027): لوحة موحَّدة لـ35 مهمة تنفيذية موزعة على 6 حزم تعكس الدورات الفعلية (\EN{Sprint 0}--\EN{Sprint 4}) والمعالم \EN{M8}--\EN{M13}.}
   \label{fig:ganttP2}
 \end{figure}
 
 
-ويُقرأ لون شريط المهمة وفق مفتاح الرموز أسفل كل مخطط: الأزرق المخضرّ
-للذكاء الاصطناعي، والأزرق للواجهة الخلفية وقواعد البيانات، والبنفسجي
-للواجهة الأمامية وتجربة المستخدم، والرمادي للفريق كاملاً؛ بينما تحتفظ أشرطة إعداد العرض
+ويُقرأ لون شريط المهمة وفق مفتاح الرموز أسفل المخطط: الأزرق المخضرّ
+للقيادة والذكاء الاصطناعي (\EN{AI})، والأخضر المزرقّ للبيانات والوكلاء (\EN{DA})،
+والأزرق للخلفية والأمان (\EN{BE})، والبنفسجي للواجهة الأمامية وتجربة المستخدم (\EN{FE})،
+والكهرماني للجودة والاختبار والتقييم (\EN{QA})، والرمادي للفريق كاملاً (\EN{TM})؛ بينما تحتفظ أشرطة إعداد العرض
 التقديمي والمحاكاة الداخلية بلونها الأحمر الفاتح المميز لنوافذ ما قبل
 المناقشة، ويُبرز الشريط الأحمر الغامق أسبوع المناقشة النهائية بوصفه بوابة
 الجودة الختامية لكل مرحلة. وتُثبَّت المعالم الرسمية بمعيناتها عند
 تواريخها في مواضعها من صفوف مهامها، وتجسد الأسهم
 الزرقاء تسلسل المسار الحرج الذي لا يحتمل التأخير.
 
-ويعكس المخطط الثاني بنية المرحلة الثانية الأجايلية بوضوح؛ إذ تظهر الدورات
-التطويرية الأربع (\EN{Sprint 1}--\EN{Sprint 4}) متتابعةً في مقاطع زمنية
-مستقلة تنتهي كل منها بمراجعة اعتماد المخرج مع المشرف، بينما تمتد الأشرطة
-الموازية (وكلاء التحليل والتقارير، والتهيئة الذكية، وسجل التدقيق،
-والاختبارات المستمرة) على امتداد نافذة التطوير كاملة لتجسيد مبدأ العمل
-المتوازي الذي تتيحه المنهجية الرشيقة، وهو ما يمنح الفريق قدرة أكبر على
-امتصاص أي انحراف جزئي دون المساس بمواعيد البوابات الرسمية الثابتة.
+ويعكس المخطط الثاني المحدَّث الواقع الفعلي لبنية المرحلة الثانية الأجايلية؛ إذ تبدأ بدورة التأسيس والعقود (\EN{Sprint 0}) ضمن حزمة التهيئة التقنية، ثم تتوالى الدورات التطويرية الأربع (\EN{Sprint 1}--\EN{Sprint 4}) مع مرحلة التهيئة الذكية والمصادقة وتوحيد \EN{pgvector} حتى \EN{25/12/2026}، بالتوازي مع تطوير الواجهة الأمامية والاختبارات الآلية (518 اختباراً خلفياً و19 اختباراً أمامياً) والنشر السحابي الحي على \EN{Vercel} و\EN{Neon}، مع الحفاظ الكامل على مواعيد البوابات الرسمية الثابتة للكلية (\EN{M11}--\EN{M13}). ويُلخص الجدول~\ref{tab:team-roles-summary} ربط رموز التخصصات الخمسة بأعضاء الفريق، بينما يفصّل \hyperref[app:team-roles]{ملحق~و} مساهمات كل عضو عبر الدورات.
 
 ولتيسير الرجوع إلى هذه المعالم أثناء قراءة المخططين، يلخص الجدول
 \ref{tab:gantt-milestones} مفتاح المعالم الاثني عشر بتواريخها الرسمية
@@ -1488,6 +1457,30 @@
 \end{tabular}
 \end{table}
 
+\begin{table}[H]
+\centering
+\caption{توزيع رموز التخصصات في مخطط جانت على أعضاء فريق مشروع «بيان».}
+\label{tab:team-roles-summary}
+\footnotesize
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{3.8cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{الرمز} & \textbf{العضو} & \textbf{الدور التخصصي} & \textbf{أبرز نطاقات المسؤولية التنفيذية} \\
+\hline
+\EN{AI} & أحمد علي محمد المتوكل & قائد الفريق وهندسة الذكاء والتكامل & التأسيس والعقود (\EN{ADRs})، الوكيل المشرف، معالج \EN{/setup} وتشفير \EN{AEAD}، والنشر السحابي \\
+\hline
+\EN{DA} & وليد محسن يحيى العنسي & مهندس البيانات والوكلاء & وكيل \EN{SQL} (\EN{sqlglot})، وكيل \EN{RAG}، محرك التقارير الرسمية (\EN{DOCX/PDF/XLSX})، ومخطط التخزين \\
+\hline
+\EN{BE} & عبدالكريم قاسم عبده العبدلي & مهندس الخلفية والأمان والتهيئة & التهيئة الذكية وفهرسة المستندات، نظام \EN{RBAC} وعزل المستأجرين، سجل التدقيق، ووكيل المحلل \\
+\hline
+\EN{FE} & محمد رشيد أحمد الشريف & مهندس الواجهة الأمامية وتجربة المستخدم & واجهة \EN{Next.js} العربية (\EN{RTL})، بث \EN{SSE}، لوحات الإدارة والإعدادات والمصادر \\
+\hline
+\EN{QA} & محمد نجيب عبدالله العواضي & مهندس الجودة والاختبار والتقييم & مجموعة التقييم الذهبية (58 سؤالاً)، عدّادات الدقة والأمانة والأمان والكمون، واختبارات \EN{E2E} \\
+\hline
+\end{tabularx}
+\end{table}
+
+
 %------------------------------------------------------------------------------
 \section{متطلبات الأدوات (\EN{Required Tools})}
 \label{sec:tools}
@@ -1518,7 +1511,7 @@
       \textbf{الرام} (\EN{RAM}): 16 \EN{GB} كحد أدنى، ويفضل 32 \EN{GB} لتشغيل النماذج المحلية.\newline
       \textbf{مساحة التخزين:} 512 \EN{GB SSD} أو أكثر (لأنظمة التشغيل، قواعد البيانات، ونماذج الذكاء الاصطناعي). \\
     \hline
-    خادم محلي أو حاسوب إضافي & 1 & تشغيل خدمات الخلفية الأساسية مثل قواعد البيانات (\EN{PostgreSQL}، \EN{Qdrant}، \EN{Redis}) ونماذج \EN{Ollama} محلياً &
+    خادم محلي أو حاسوب إضافي & 1 & تشغيل خدمات الخلفية الأساسية مثل قواعد البيانات (\EN{PostgreSQL/pgvector} و\EN{Redis}) ونماذج \EN{Ollama} محلياً، أو الاستعاضة عنها بالاستضافة السحابية (\EN{Neon} و\EN{Vercel}) &
       \textbf{المعالج:} \EN{Core i7} أو ما يعادله مع دعم لتسريع \EN{CUDA} (بطاقة رسوميات \EN{NVIDIA}).\newline
       \textbf{الرام} (\EN{RAM}): 32 \EN{GB} أو أكثر.\newline
       \textbf{مساحة التخزين:} 1 \EN{TB SSD} أو أكثر.\newline
@@ -1570,19 +1563,25 @@
 \hline
 \EN{LangChain} / \EN{LangGraph} & مكتبات لبناء وتنسيق الوكلاء المتعددين (\EN{Multi-Agent System}). \\
 \hline
-\EN{PostgreSQL} مع \EN{pgvector} & قاعدة بيانات علائقية لتخزين البيانات المؤسسية والمتجهات (لـ \EN{RAG}). \\
+\EN{PostgreSQL 16} مع \EN{pgvector} & المخزن العلائقي والمتجهي الموحّد لبيانات المنصة، وجلسات المصادقة، والكتالوج الدلالي، وفهرس مستندات \EN{RAG} (\EN{ADR-008}). \\
 \hline
-\EN{Qdrant} & قاعدة بيانات متجهة (\EN{Vector Database}) لتخزين واسترجاع تضمينات المستندات. \\
+\EN{Redis 7} & التخزين المؤقت (\EN{Cache}) وضبط حدود معدل الطلبات (\EN{Rate Limiting}) مع ارتداد تلقائي للذاكرة. \\
 \hline
-\EN{Redis} & تخزين مؤقت (\EN{Cache}) وطابور رسائل لتنسيق الوكلاء وإدارة الجلسات. \\
+\EN{sqlglot} & محلّل ومدقّق للشجرة النحوية (\EN{AST}) لحماية استعلامات \EN{SQL} ومنع أي أوامر كتابة أو حقن. \\
 \hline
-\EN{Ollama} & أداة لتشغيل النماذج اللغوية محلياً (مثل \EN{Qwen}، \EN{Gemma}، \EN{Llama}). \\
+\EN{python-docx} / \EN{fpdf2} / \EN{openpyxl} & توليد التقارير العربية الرسمية المروّسة بصيغة \EN{DOCX} كأصل موثوق واشتقاق \EN{PDF} و\EN{Excel} منها. \\
 \hline
-\EN{Docker Desktop} & منصة للحاويات لتشغيل جميع الخدمات (\EN{PostgreSQL}، \EN{Qdrant}، \EN{Redis}، \EN{Ollama}) بشكل موحد. \\
+\EN{TypeScript} و\EN{Tailwind CSS} & بناء مكونات الواجهة الأمامية العربية (\EN{RTL}) بأمان الأنواع وتصميم متجاوب. \\
 \hline
-\EN{Git} / \EN{GitHub} & نظام التحكم في الإصدارات وإدارة المستودع البرمجي للمشروع. \\
+\EN{Ollama} و\EN{Gemini / OpenAI APIs} & طبقة مزوّد الذكاء الموحّد للتشغيل المحلي (\EN{Qwen 2.5} و\EN{bge-m3}) أو السحابي (\EN{Gemini} / \EN{OpenAI}). \\
 \hline
-\EN{Postman / Insomnia} & اختبار واجهات برمجة التطبيقات (\EN{APIs}) للواجهة الخلفية. \\
+\EN{Docker Compose} & تشغيل حزمة الخدمات المحلية الموحدة (\EN{PostgreSQL/pgvector}، قاعدة الجامعة، \EN{Redis}، \EN{Ollama}، الخلفية، والواجهة). \\
+\hline
+\EN{Vercel} و\EN{Neon PostgreSQL} & بيئة النشر السحابي الحي للواجهة الأمامية والدوال الخلفية وقاعدة البيانات المدارة. \\
+\hline
+\EN{pytest} / \EN{Vitest} / \EN{Ruff} & الاختبارات الآلية للخلفية والواجهة وفحص جودة الشيفرة ضمن \EN{GitHub Actions CI}. \\
+\hline
+\EN{Git} / \EN{GitHub} & نظام التحكم في الإصدارات، ومراجعة طلبات السحب (\EN{PRs})، وبناء الوثيقة آلياً. \\
 \hline
 
 \end{longtable}
@@ -1602,7 +1601,7 @@
         الجدوى، تحليل المتطلبات، حالات
         الاستخدام، نمذجة منظومة الوكلاء والعلاقات التفاعلية بينهم، وتحليل المخاطر.
   \item \textbf{الفصل الرابع — تصميم النظام:} المعمارية العامة، تصميم منظومة
-        الوكلاء، طبقة الرؤى الذكية، تصميم قواعد البيانات والتخزين، الأمان
+        الوكلاء، طبقة العروض الذكية، تصميم قواعد البيانات والتخزين، الأمان
         والصلاحيات، تصميم \EN{APIs} وواجهات المستخدم، ومصفوفة تتبع التصميم
         إلى المتطلبات.
   \item \textbf{الفصل الخامس — تنفيذ واختبار النظام:} بيئة التطوير، التنفيذ،
