@@ -83,7 +83,7 @@
 
   % 3. Embedding Model
   \node[phase1, below=0.8cm of ragagent] (embed)
-    {\textarabic{نموذج التضمين}\\\footnotesize\EN{multilingual-e5-large}};
+    {\textarabic{طبقة التضمين الموحّدة}\\\footnotesize\EN{bge-m3 / gemini-embedding-001}};
 
   % 4. Retrieved Context
   \node[phase1, below=0.8cm of embed] (context)
@@ -91,7 +91,7 @@
 
   % 5. LLM
   \node[phase2, below=0.8cm of context] (llm)
-    {\textarabic{النموذج اللغوي}\\\footnotesize\EN{Qwen 2.5 (14B) / GPT-4o}};
+    {\textarabic{مزوّد الذكاء الموحّد}\\\footnotesize\EN{Qwen 2.5 / Gemini / OpenAI}};
 
   % 6. Augmented Prompt
   \node[phase2, below=0.8cm of llm] (prompt)
@@ -109,11 +109,11 @@
 
   % Vector Database (left of embedding)
   \node[datastore, left=2.2cm of embed] (qdrant)
-    {\EN{Qdrant}\\\textarabic{(متجهات)}};
+    {\EN{PostgreSQL}\\\footnotesize\EN{pgvector} \textarabic{(متجهات)}};
 
-  % Document Store (above Qdrant)
+  % Document Store (above pgvector)
   \node[datastore, above=0.35cm of qdrant] (docs)
-    {\textarabic{مستندات \EN{Odoo}}};
+    {\textarabic{اللوائح والمستندات}\\\textarabic{المؤسسية}};
 
   %------------------------------------------------------------------------
   % Arrows (main flow)

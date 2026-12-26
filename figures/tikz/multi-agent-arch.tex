@@ -122,9 +122,9 @@
   %==========================================================================
   % LAYER 4: Data Sources (under the SQL and RAG agents)
   %==========================================================================
-  \node[views] (views) at (4.5, -4.7) {\textarabic{طبقة \EN{Views}}};
+  \node[views] (views) at (4.5, -4.7) {\textarabic{العروض الذكية}};
   \node[datasource] (postgres) at (4.5, -5.7) {\EN{PostgreSQL}};
-  \node[datasource] (qdrant) at (1.5, -5.7) {\EN{Qdrant}};
+  \node[datasource] (qdrant) at (1.5, -5.7) {\EN{pgvector}\\\tiny\EN{(PostgreSQL)}};
 
   \draw[arrowA] (sql.south) -- (views.north);
   \draw[arrowA] (views.south) -- (postgres.north);
@@ -136,7 +136,7 @@
   % LLM API moved further left (x = -8.6) so the "LLM calls" label fits
   % between llm.east and reporter.west with clearance on all sides.
   \node[llm] (llm) at (-8.8, -3.5)
-    {\textarabic{النموذج اللغوي}\\\EN{LLM API}\\\scriptsize\EN{Qwen 2.5 (14B) / GPT-4o}};
+    {\textarabic{مزوّد الذكاء الموحّد}\\\EN{Unified AI API}\\\scriptsize\EN{Qwen 2.5 / Gemini / OpenAI}};
 
   % Single clean line: Reporter → LLM (representing all agents)
   \draw[arrowL] (reporter.west) -- (llm.east)
