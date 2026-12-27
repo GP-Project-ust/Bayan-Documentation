@@ -93,9 +93,9 @@
   \draw[call] (\ux,-1.50) -- (\uix,-1.50)
     node[msgl, midway, above] {\textarabic{1: استعلام عربي مركّب (بيانات + لائحة)}};
   \draw[call] (\uix,-2.30) -- (\sux,-2.30)
-    node[msgl, midway, above] {\textarabic{2: إرسال الطلب \EN{(POST /api/query)}}};
+    node[msgl, midway, above] {\textarabic{2: إرسال الطلب \EN{(POST /api/v1/chat/stream)}}};
   \draw[call] (\sux,-3.00) -- (\aux,-3.00)
-    node[msgl, midway, above] {\textarabic{3: تسجيل بدء الجلسة \EN{(session id)}}};
+    node[msgl, midway, above] {\textarabic{3: تسجيل بدء المحادثة \EN{(conversation\_id)}}};
   \draw[selfm] (\sux,-3.55) .. controls +(0.75,0.0) and +(0.75,-0.52) .. (\sux,-4.07);
   \node[msgl, anchor=west] at (\sux+0.85,-3.81) {\textarabic{4: تحليل النية + فحص \EN{RBAC}}};
 
@@ -103,7 +103,7 @@
   \draw[call] (\sux,-4.80) -- (\ragx,-4.80)
     node[msgl, midway, above] {\textarabic{5: استخراج نسبة الغياب المسموحة من اللائحة}};
   \draw[selfm] (\ragx,-5.35) .. controls +(0.75,0.0) and +(0.75,-0.5) .. (\ragx,-5.85);
-  \node[msgl, anchor=west] at (\ragx+0.85,-5.60) {\textarabic{6: بحث متجهي في \EN{Qdrant}}};
+  \node[msgl, anchor=west] at (\ragx+0.85,-5.60) {\textarabic{6: بحث متجهي في \EN{pgvector}}};
   \draw[ret] (\ragx,-6.45) -- (\sux,-6.45)
     node[msgl, midway, above] {\textarabic{7: النسبة = 25\% مع توثيق المصدر}};
 
@@ -111,7 +111,7 @@
   \draw[call] (\sux,-7.65) -- (\sqlx,-7.65)
     node[msgl, midway, above] {\textarabic{8: استعلام: الطلاب بغياب يفوق 25\%}};
   \draw[selfm] (\sqlx,-8.20) .. controls +(0.75,0.0) and +(0.75,-0.5) .. (\sqlx,-8.70);
-  \node[msgl, anchor=west] at (\sqlx+0.85,-8.45) {\textarabic{9: توليد \EN{SQL} + تصحيح ذاتي}};
+  \node[msgl, anchor=west] at (\sqlx+0.85,-8.45) {\textarabic{9: توليد \EN{SQL} + \EN{sqlglot} + تصحيح ذاتي}};
   \draw[ret] (\sqlx,-9.30) -- (\sux,-9.30)
     node[msgl, midway, above] {\textarabic{10: بيانات خام \EN{(DataFrame)}}};
 
@@ -123,7 +123,7 @@
   \draw[call] (\sux,-11.50) -- (\repx,-11.50)
     node[msgl, midway, above] {\textarabic{13: توليد التقرير المنسق \EN{(RTL)}}};
   \draw[ret] (\repx,-12.12) -- (\sux,-12.12)
-    node[msgl, midway, above] {\textarabic{14: تقرير نهائي + تصدير \EN{PDF/Excel}}};
+    node[msgl, midway, above] {\textarabic{14: تقرير نهائي + تصدير \EN{DOCX/PDF/XLSX}}};
 
   % Phase 5: delivery & auditing
   \draw[call] (\sux,-13.00) -- (\aux,-13.00)

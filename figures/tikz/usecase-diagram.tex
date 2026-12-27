@@ -112,52 +112,43 @@
   \node[font=\tiny, text=kaudark!60, below=1pt] at (13.75,-3.42)
     {\textarabic{فاعل مجرد — علاقة تخصيص}};
 
-  % ---- Concrete role 1: Enterprise Employee ----
-  \pic at (13.75,-4.55) {stickman={kaudark}};
-  \node[humanchip, below=3pt] at (13.75,-5.12)
-    {\textarabic{موظف المؤسسة}\\[1pt]{\tiny\EN{Enterprise Employee}}};
+  % ---- Concrete role 1: Enterprise User (user) ----
+  \pic at (13.75,-5.15) {stickman={kaudark}};
+  \node[humanchip, below=3pt] at (13.75,-5.72)
+    {\textarabic{مستخدم المؤسسة}\\[1pt]{\tiny\EN{Enterprise User (user)}}};
 
-  % ---- Concrete role 2: Enterprise Manager ----
-  \pic at (13.75,-7.15) {stickman={kaudark}};
-  \node[humanchip, below=3pt] at (13.75,-7.72)
-    {\textarabic{مدير المؤسسة}\\[1pt]{\tiny\EN{Enterprise Manager}}};
-
-  % ---- Concrete role 3: Tenant IT Administrator ----
-  \pic at (13.75,-9.75) {stickman={kaudark}};
-  \node[humanchip, below=3pt] at (13.75,-10.32)
-    {\textarabic{مسؤول تقنية المعلومات}\\[1pt]{\tiny\EN{Tenant IT Administrator}}};
+  % ---- Concrete role 2: Tenant IT Administrator (admin) ----
+  \pic at (13.75,-8.85) {stickman={kaudark}};
+  \node[humanchip, below=3pt] at (13.75,-9.42)
+    {\textarabic{مسؤول تقنية المعلومات}\\[1pt]{\tiny\EN{Tenant IT Admin (admin)}}};
 
   % ---- Platform Administrator (standalone actor) ----
   \pic at (13.75,-12.30) {stickman={kaudark}};
   \node[humanchip, below=3pt] at (13.75,-12.87)
     {\textarabic{مسؤول المنصة \EN{(PA)}}\\[1pt]{\tiny\EN{Platform Administrator}}};
 
-  % ---- Generalisation trunk: 3 concrete roles --|> TU (hollow triangle) ----
-  \draw[gen] (14.55,-4.55) -- (15.35,-4.55) -- (15.35,-2.95);
-  \draw[gen] (14.55,-7.15) -- (15.35,-7.15) -- (15.35,-2.95);
-  \draw[gen] (14.55,-9.75) -- (15.35,-9.75) -- (15.35,-2.95);
+  % ---- Generalisation trunk: 2 concrete roles --|> TU (hollow triangle) ----
+  \draw[gen] (14.55,-5.15) -- (15.35,-5.15) -- (15.35,-2.95);
+  \draw[gen] (14.55,-8.85) -- (15.35,-8.85) -- (15.35,-2.95);
   \draw[gen, -{Triangle[open, length=2.4mm, width=2.2mm]}] (15.35,-2.95) -- (14.75,-2.95);
-  \node[font=\tiny, text=kaudark!65, rotate=90] at (15.62,-5.6)
+  \node[font=\tiny, text=kaudark!65, rotate=90] at (15.62,-5.9)
     {\textarabic{تعميم \EN{Generalization}}};
 
   % ================= Associations (actor -> use case) =================
 
-  % Employee: UC-01, UC-02
-  \draw[assoc] (13.35,-4.55) -- (uc1.north east);
-  \draw[assoc] (13.35,-4.85) -- (uc2.east);
+  % Enterprise User (user): UC-01, UC-02, UC-03 (per granted permissions)
+  \draw[assoc] (13.35,-4.95) -- (uc1.east);
+  \draw[assoc] (13.35,-5.20) -- (uc2.east);
+  \draw[assoc] (13.35,-5.45) -- (uc3.east);
 
-  % Manager: UC-01, UC-02, UC-03
-  \draw[assoc] (13.35,-7.05) -- (uc1.east);
-  \draw[assoc] (13.35,-7.35) -- (uc2.south east);
-  \draw[assoc] (13.35,-7.65) -- (uc3.east);
+  % Tenant IT Admin (admin): UC-04, UC-05, UC-06, UC-07 (+ chat/reports)
+  \draw[assoc] (13.35,-8.55) -- (uc4.east);
+  \draw[assoc] (13.35,-8.85) -- (uc5.east);
+  \draw[assoc] (13.35,-9.15) -- (uc6.east);
+  \draw[assoc] (13.35,-9.45) -- (uc7.north east);
 
-  % Tenant IT Administrator: UC-04, UC-05, UC-06
-  \draw[assoc] (13.35,-9.65) -- (uc4.east);
-  \draw[assoc] (13.35,-9.95) -- (uc5.north east);
-  \draw[assoc] (13.35,-10.25) -- (uc6.east);
-
-  % Platform Administrator: UC-07
-  \draw[assoc] (13.35,-12.20) -- (uc7.east);
+  % Platform Administrator (PA): UC-07
+  \draw[assoc] (13.35,-12.25) -- (uc7.east);
 
   % ================= include / extend relations =================
 

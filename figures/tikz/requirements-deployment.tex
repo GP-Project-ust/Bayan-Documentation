@@ -47,21 +47,21 @@
   \node[service, fill=kauprimary!7] (backend) at (-1.0,1.8)
     {\textcolor{kauprimary}{\bfseries\textarabic{الواجهة الخلفية}}\\[2pt]\scriptsize\EN{FastAPI / REST API}};
   \node[service, fill=kauprimary!7] (frontend) at (3.0,1.8)
-    {\textcolor{kauprimary}{\bfseries\textarabic{واجهة الويب}}\\[2pt]\scriptsize\textarabic{\EN{Next.js 18+} — محادثة ولوحة تحكم}};
+    {\textcolor{kauprimary}{\bfseries\textarabic{واجهة الويب}}\\[2pt]\scriptsize\textarabic{\EN{Next.js (Node 22)} — محادثة ولوحة تحكم}};
 
   % ---- Middle Row: Data stores (inside Docker) ----
   \node[datastore] (qdrant) at (-5.0,-1.3)
-    {\textcolor{kausecondary}{\bfseries\textarabic{مخزن المتجهات}}\\[2pt]\scriptsize\EN{Qdrant}};
+    {\textcolor{kausecondary}{\bfseries\textarabic{فهرس المتجهات والكتالوج}}\\[2pt]\scriptsize\EN{pgvector (PostgreSQL)}};
   \node[datastore] (redis) at (-1.0,-1.3)
-    {\textcolor{kausecondary}{\bfseries\textarabic{الجلسات والتنسيق}}\\[2pt]\scriptsize\EN{Redis}};
+    {\textcolor{kausecondary}{\bfseries\textarabic{الجلسات والتخزين المؤقت}}\\[2pt]\scriptsize\EN{Redis 7}};
   \node[datastore] (postgres) at (3.0,-1.3)
-    {\textcolor{kausecondary}{\bfseries\textarabic{قاعدة البيانات}}\\[2pt]\scriptsize\EN{PostgreSQL 16 + pgvector}};
+    {\textcolor{kausecondary}{\bfseries\textarabic{قاعدة البيانات والعروض}}\\[2pt]\scriptsize\EN{PostgreSQL 16 + Smart Views}};
 
   % ---- Bottom Row: Model providers (inside Docker, switchable) ----
   \node[external] (ollama) at (-3.0,-3.2)
     {\bfseries\textarabic{نموذج محلي}\\[2pt]\scriptsize\EN{Ollama (Qwen 2.5 14B)}};
   \node[external] (cloud) at (1.0,-3.2)
-    {\bfseries\textarabic{نموذج سحابي}\\[2pt]\scriptsize\EN{GPT-4o API}};
+    {\bfseries\textarabic{مزوّد سحابي}\\[2pt]\scriptsize\EN{Gemini / OpenAI API}};
 
   % ---- User (OUTSIDE Docker, OUTSIDE Host) ----
   \node[userbox] (user) at (7.5,1.8)

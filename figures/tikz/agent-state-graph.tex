@@ -77,10 +77,10 @@
   %==========================================================================
   \node[agentbox] (sql) at (6.4,-3.3)
     {\textarabic{وكيل قواعد البيانات \EN{(SQL)}}\\[1pt]
-     {\scriptsize\textarabic{عبر طبقة \EN{Smart Views}}}};
+     {\tiny\textarabic{\EN{Smart Views + QueryGateway + sqlglot}}}};
   \node[agentbox] (rag) at (0.6,-3.3)
     {\textarabic{وكيل الاسترجاع \EN{(RAG)}}\\[1pt]
-     {\scriptsize\textarabic{بحث دلالي في \EN{Qdrant}}}};
+     {\scriptsize\textarabic{بحث دلالي في \EN{pgvector}}}};
 
   % Supervisor conditional dispatch edges
   \draw[arrowA] (sup.south east) -- (sql.north)
@@ -100,7 +100,7 @@
   % SQL self-correction loop (max 3 retries)
   \draw[arrowA] (sql.north east)
     .. controls +(1.15,0.55) and +(1.15,-0.55) .. (sql.south east);
-  \node[font=\tiny\bfseries, text=kaudark, align=center] at (8.95,-3.3)
+  \node[font=\tiny\bfseries, text=kaudark, align=center] at (9.25,-3.3)
     {\textarabic{حلقة تصحيح ذاتي}\\[-1pt]\textarabic{(حتى 3 محاولات)}};
 
   %==========================================================================
@@ -111,7 +111,7 @@
      {\scriptsize\textarabic{إحصاء + كشف القيم الشاذة}}};
   \node[agentbox, minimum width=4.6cm] (rep) at (2.2,-8.35)
     {\textarabic{وكيل التقارير \EN{(Reporter)}}\\[1pt]
-     {\scriptsize\textarabic{تنسيق \EN{RTL} + تصدير \EN{PDF/Excel/CSV}}}};
+     {\scriptsize\textarabic{تنسيق \EN{RTL} + تصدير \EN{DOCX/PDF/XLSX}}}};
 
   \draw[arrowA] (sql.south) -- (analyst.north)
     node[lbls, pos=0.55, right=1pt] {\textarabic{بيانات خام}};
@@ -148,8 +148,8 @@
     {\EN{PostgreSQL}};
   \draw[arrowL] (sql.south east) -- (pg.north);
 
-  \node[datastore, minimum width=1.5cm, minimum height=0.95cm] (qd) at (-3.0,-5.4)
-    {\EN{Qdrant}};
+  \node[datastore, minimum width=1.7cm, minimum height=0.95cm] (qd) at (-3.0,-5.4)
+    {\EN{pgvector}\\[-1pt]{\tiny\EN{(PostgreSQL)}}};
   \draw[arrowL] (rag.south west) -- (qd.north);
 
   %==========================================================================
