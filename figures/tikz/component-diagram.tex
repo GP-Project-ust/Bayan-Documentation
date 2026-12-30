@@ -2,15 +2,11 @@
 % figures/tikz/component-diagram.tex
 % UML Component Diagram for Bayan — Chapter 4, Section 4.1.2 (fig:component-diagram)
 %==============================================================================
-% Design-level component diagram: named components with provided (●) and
-% required (○) interfaces, unlike the conceptual architecture in Fig 2-x
-% (multi-agent-arch.tex) and the deployment view in Fig 3-x.
-% Components: chat UI, API gateway, agent subsystem (supervisor + 4 agents),
-% Smart Views layer, university ERP DB (read-only), Qdrant, platform DB,
-% audit unit, LLM provider (local-first, switchable).
-% RTL fix: every Arabic label is wrapped in \textarabic{} (same proven fix as
-% all thesis TikZ figures). English terms use \EN{}.
-% Reading order right-to-left: presentation → application → data.
+% Updated to align with Bayan main @ a677867:
+%   - Unified vector storage inside PostgreSQL 16 + pgvector (no Qdrant)
+%   - Unified embedding factory (bge-m3 / Gemini / OpenAI)
+%   - Smart Views + Table-Card Semantic Index + QueryGateway
+%   - Switchable LLM provider factory (Ollama local-first / Gemini / OpenAI)
 %==============================================================================
 \resizebox{\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -56,23 +52,23 @@
 ]
 
   %==========================================================================
-  % ROW 1 (top): Chat UI  |  API Gateway  |  Smart Views layer
+  % ROW 1 (top): Chat UI  |  API Gateway  |  Smart Views + QueryGateway
   %==========================================================================
-  \node[comp, text width=2.7cm] (chat) at (19.0, 9.2)
-    {\textarabic{واجهة المحادثة}\\[1pt]
-     {\scriptsize\EN{Next.js 15}}\\[2pt]
-     {\tiny\textarabic{محادثة عربية \EN{RTL}، جداول ورسوم}}};
+  \node[comp, text width=2.8cm] (chat) at (19.35, 9.2)
+    {\textarabic{واجهة المحادثة والإدارة}\\[1pt]
+     {\scriptsize\EN{Next.js 15 / React 19}}\\[2pt]
+     {\tiny\textarabic{17 مساراً \EN{RTL}، \EN{/setup}، جداول}}};
   \node[comp, text width=3.3cm] (api) at (14.7, 9.2)
     {\textarabic{خادم \EN{API} — بوابة \EN{FastAPI}}\\[2pt]
-     {\tiny\textarabic{مصادقة \EN{RBAC}، تطبيع عربي}}\\
+     {\tiny\textarabic{90 مساراً، \EN{RBAC} مرن، تطبيع عربي}}\\
      {\tiny\textarabic{حدود معدل (\EN{Redis})، فحص صحة}}};
   \node[views, text width=6.6cm, minimum height=2.3cm] (sv) at (2.4, 9.2)
-    {\textarabic{طبقة العروض الذكية — \EN{Smart Views}}\\[2pt]
-     {\tiny\textarabic{13 عرضاً موصوفاً بالعربية + كتالوج \EN{JSON}}}\\
-     {\tiny\EN{v\_student\_profile\_masked}, \EN{v\_student\_fees\_account}, \ldots}};
+    {\textarabic{العروض الذكية وبوابة الاستعلام (\EN{QueryGateway})}\\[2pt]
+     {\tiny\textarabic{13 عرضاً + بطاقات الجداول + \EN{Smart SQL Projection}}}\\
+     {\tiny\EN{v\_student\_profile\_masked}, \EN{FK Join Graph}, \ldots}};
 
   %==========================================================================
-  % ROW 2 (middle): Agent subsystem  |  Qdrant  |  University ERP DB
+  % ROW 2 (middle): Agent subsystem  |  pgvector Store  |  University ERP DB
   %==========================================================================
   \node[agent] (sql) at (8.5, 6.8) {\textarabic{وكيل \EN{SQL}}};
   \node[agent] (rag) at (8.5, 4.4) {\textarabic{وكيل \EN{RAG}}};
@@ -91,26 +87,26 @@
   \node[font=\scriptsize\bfseries\color{kauprimary}, fill=white, inner sep=2.5pt]
     (lgchip) at (11.8, 7.6) {\textarabic{منظومة الوكلاء — \EN{LangGraph}}};
 
-  \node[db, text width=4.2cm, minimum height=2.2cm] (qdrant) at (1.6, 5.2)
-    {\textarabic{المخزن المتجهي \EN{Qdrant}}\\[1pt]
-     {\tiny\textarabic{مجموعة \EN{bayan\_policies}}}\\
-     {\tiny\textarabic{تضمين \EN{multilingual-e5-large}}}};
+  \node[db, text width=4.3cm, minimum height=2.2cm] (vec) at (1.6, 5.2)
+    {\textarabic{التخزين المتجهي الموحّد (\EN{pgvector})}\\[1pt]
+     {\tiny\textarabic{لوائح \EN{bayan\_ingestion} وفهرس المخطط}}\\
+     {\tiny\textarabic{تضمين موحّد: \EN{bge-m3 / Gemini / OpenAI}}}};
   \node[db, text width=4.0cm, minimum height=2.2cm] (erp) at (-5.2, 5.2)
     {\textarabic{قاعدة بيانات الجامعة}\\[1pt]
      {\tiny\EN{Odoo 17 + OpenEduCat}}\\
-     {\tiny\textarabic{340 جدولاً — قراءة فقط}}};
+     {\tiny\textarabic{قراءة فقط — تشفير \EN{AEAD}}}};
 
   %==========================================================================
   % ROW 3 (bottom): Platform DB  |  LLM provider  |  Audit unit
   %==========================================================================
   \node[db, text width=5.6cm, minimum height=2.2cm] (pdb) at (-1.6, 1.4)
-    {\textarabic{قاعدة بيانات النظام}\\[1pt]
+    {\textarabic{قاعدة بيانات النظام الموحّدة}\\[1pt]
      {\tiny\EN{PostgreSQL 16 + pgvector}}\\
-     {\tiny\textarabic{محادثات، ذاكرة، تدقيق}}};
-  \node[support, text width=3.7cm, minimum height=2.0cm] (llm) at (5.4, 1.4)
-    {\textarabic{مزوّد النموذج — \EN{Ollama}}\\[1pt]
-     {\tiny\EN{Qwen 2.5 14B} \textarabic{محلي}}\\
-     {\tiny\textarabic{قابل للتبديل (\EN{GPT-4o})}}};
+     {\tiny\textarabic{هوية، صلاحيات، محادثات، تقارير، تدقيق}}};
+  \node[support, text width=3.8cm, minimum height=2.0cm] (llm) at (5.4, 1.4)
+    {\textarabic{مصنع المزوّد الموحّد (\EN{LLM})}\\[1pt]
+     {\tiny\EN{Ollama (Qwen 2.5 14B)} \textarabic{محلي}}\\
+     {\tiny\textarabic{قابل للتبديل (\EN{Gemini / OpenAI})}}};
   \node[support, text width=3.7cm, minimum height=2.0cm] (audit) at (10.4, 1.4)
     {\textarabic{وحدة التدقيق — \EN{Audit}}\\[1pt]
      {\tiny\textarabic{أثر التنفيذ \EN{agent\_trace}}}\\
@@ -121,10 +117,10 @@
   % provided (lollipop): filled circle at provider edge
   % required (socket):    open circle at consumer edge
   %==========================================================================
-  \draw[draw=kauprimary, line width=1.1pt] (16.65, 9.2) -- (17.4, 9.2);
-  \fill[kauprimary] (16.9, 9.2) circle (0.11);
-  \draw[kauprimary, line width=1.1pt] (17.15, 9.2) circle (0.11);
-  \node[iflabel] at (17.05, 9.62) {\EN{REST / SSE}};
+  \draw[draw=kauprimary, line width=1.1pt] (16.65, 9.2) -- (17.75, 9.2);
+  \fill[kauprimary] (17.05, 9.2) circle (0.11);
+  \draw[kauprimary, line width=1.1pt] (17.35, 9.2) circle (0.11);
+  \node[iflabel] at (17.2, 9.72) {\EN{REST / SSE}};
 
   \draw[draw=kauprimary, line width=1.1pt]
     (14.7, 8.05) -- (14.7, 6.9) -- (12.5, 6.9);
@@ -136,18 +132,24 @@
     (7.5, 6.3) -- (6.9, 6.3) -- (6.9, 9.2) -- (5.95, 9.2);
   \fill[kauprimary] (6.2, 9.2) circle (0.11);
   \draw[kauprimary, line width=1.1pt] (7.25, 6.3) circle (0.11);
-  \node[iflabel] at (4.4, 9.62) {\EN{SELECT} \textarabic{فقط}};
+  \node[iflabel] at (6.75, 9.75) {\EN{SELECT} \textarabic{فقط}};
 
   \draw[->, >=stealth, line width=0.8pt, draw=kaudark!60, dashed]
     (-3.0, 8.05) -- (-4.35, 6.5);
   \node[iflabel, text=kaudark] at (-2.9, 7.28)
-    {\textarabic{تعريف العروض فوق الجداول الخام}};
+    {\textarabic{عروض وبطاقات فوق الجداول الخام}};
 
-  \draw[draw=kauprimary, line width=1.1pt] (7.5, 4.7) -- (4.4, 4.7);
-  \fill[kauprimary] (4.65, 4.7) circle (0.11);
+  \draw[draw=kauprimary, line width=1.1pt] (7.5, 4.7) -- (4.35, 4.7);
+  \fill[kauprimary] (4.6, 4.7) circle (0.11);
   \draw[kauprimary, line width=1.1pt] (7.25, 4.7) circle (0.11);
   \node[iflabel] at (5.95, 5.08)
     {\textarabic{بحث متجهي} \EN{top\_k=5}};
+
+  % Unified PostgreSQL link between pgvector store and platform DB
+  \draw[->, >=stealth, line width=0.8pt, draw=kaudark!60, dashed]
+    (0.8, 3.85) -- (-0.4, 2.75);
+  \node[iflabel, text=kaudark] at (0.55, 3.32)
+    {\textarabic{ضمن القاعدة الموحّدة}};
 
   \draw[draw=kauprimary, line width=1.1pt]
     (8.0, 3.6) -- (8.0, 3.0) -- (5.4, 3.0) -- (5.4, 2.4);
@@ -180,7 +182,7 @@
   \draw[->, >=stealth, line width=0.8pt, draw=kaudark!60, dashed]
     (9.4, -1.25) -- (10.2, -1.25);
   \node[font=\scriptsize, text=kaudark, anchor=west] at (10.4, -1.25)
-    {\textarabic{تبعية تعريف}};
+    {\textarabic{تبعية تعريف / احتواء}};
 
 \end{tikzpicture}%
 }

@@ -3,23 +3,10 @@
 % REST + SSE conversation sequence — Chapter 4, Section 4.6.1
 % (fig:api-sse-sequence)
 %==============================================================================
-% API-boundary sequence diagram for one chat request: the tenant user asks
-% an Arabic question in the Next.js chat UI, which POSTs it to the FastAPI
-% gateway (JWT header); the gateway enforces the security checks of 4.5
-% (token, membership, capability) then invokes the agents graph (4.2);
-% processing steps stream back over the SSE channel as status/trace events
-% feeding the "thinking now" strip, then the unified payload arrives as
-% sources + final events, and the gateway closes by recording the audit
-% trail with the request id (4.5.3).
-%
-% Distinct from the chapter-3 agent-sequence diagram (17 inter-agent
-% messages): this figure documents the HTTP/SSE contract only — 11
-% numbered messages, 4 phase bands, 5 lifelines right-to-left.
-% Solid arrows = HTTP calls, dashed = returns/rendering, kauaccent dashed
-% = SSE event frames. Arabic labels in \textarabic{}, Latin in \EN{}.
-% Anchored in the reference implementation (backend/app): the route
-% POST /api/v1/chat/query, the toolSteps trace fields, and the unified
-% payload sqlResult/chartConfig/answer.
+% Updated to align with Bayan main @ a677867:
+%   - Route: POST /api/v1/chat/stream
+%   - Constitutional SSE events (app/core/events.py): meta, agent_end, final, error
+%   - Fixed XeTeX Arabic font warning in SSE frame note (\textarabic{})
 %==============================================================================
 \resizebox{0.97\textwidth}{!}{%
 \begin{tikzpicture}[
@@ -81,7 +68,7 @@
 
   % ---- Header boxes ----
   \node[head] at (\ux,0)  {\textarabic{مستخدم المؤسسة}\\[-1pt]{\tiny\EN{(Tenant User)}}};
-  \node[head] at (\uix,0) {\textarabic{واجهة المحادثة}\\[-1pt]{\tiny\EN{(Next.js)}}};
+  \node[head] at (\uix,0) {\textarabic{واجهة المحادثة}\\[-1pt]{\tiny\EN{(Next.js 15)}}};
   \node[head, draw=kauprimary, fill=kauprimary!16, line width=0.9pt] at (\apx,0)
     {\textarabic{البوابة الخلفية}\\[-1pt]{\tiny\EN{(FastAPI)}}};
   \node[head] at (\agx,0)
@@ -103,7 +90,7 @@
   \node[num] at (7.55,-1.70) {1};
 
   \draw[call] (\uix,-2.55) -- (\apx,-2.55)
-    node[msgl, pos=0.5, above=1.5pt] {\EN{POST /api/v1/chat/query}};
+    node[msgl, pos=0.5, above=1.5pt] {\EN{POST /api/v1/chat/stream}};
   \node[msgl] at (4.55,-2.95) {\textarabic{مع رأس الرمز}~\EN{JWT}};
   \node[num] at (4.90,-2.55) {2};
 
@@ -113,23 +100,23 @@
   \node[num] at (\apx+1.25,-3.62) {3};
 
   \draw[call] (\apx,-4.15) -- (\agx,-4.15)
-    node[msgl, pos=0.5, above=1.5pt] {\EN{invoke()}~\textarabic{على الحالة المشتركة (4.2)}};
+    node[msgl, pos=0.5, above=1.5pt] {\EN{stream()}~\textarabic{على الحالة المشتركة (4.2)}};
   \node[num] at (2.25,-4.15) {4};
 
   %==========================================================================
   % PHASE 2 — التنفيذ والبث المتدرج
   %==========================================================================
   \draw[ret] (\agx,-5.20) -- (\apx,-5.20)
-    node[msgl, pos=0.5, above=1.5pt] {\textarabic{أثر الوكلاء أثناء التنفيذ}~\EN{agent\_trace}};
+    node[msgl, pos=0.5, above=1.5pt] {\textarabic{أثر كل عقدة مكتملة}~\EN{agent\_trace}};
   \node[num] at (1.35,-5.20) {5};
 
   \draw[ssee] (\apx,-6.15) -- (\uix,-6.15)
-    node[msgl, pos=0.45, above=1.5pt] {\textarabic{حدث}~\EN{status}~\textarabic{و}~\EN{trace}};
-  \node[sselbl] at (4.55,-6.62) {\textarabic{«جارٍ توليد الاستعلام...» — بث}~\EN{SSE}};
+    node[msgl, pos=0.45, above=1.5pt] {\textarabic{أحداث}~\EN{meta}~\textarabic{ثم}~\EN{agent\_end}};
+  \node[sselbl] at (4.55,-6.62) {\textarabic{«اكتمل وكيل \EN{SQL}...» — بث}~\EN{SSE}};
   \node[num] at (4.90,-6.15) {6};
 
   \draw[ret] (\uix,-7.20) -- (\ux,-7.20)
-    node[msgl, pos=0.5, above=1.5pt] {\textarabic{شريط «يفكر الآن» ورسائل المراحل}};
+    node[msgl, pos=0.5, above=1.5pt] {\textarabic{شريط «يفكر الآن» وخطوات التنفيذ}};
   \node[num] at (7.55,-7.20) {7};
 
   %==========================================================================
@@ -137,11 +124,11 @@
   %==========================================================================
   \draw[ret] (\agx,-8.75) -- (\apx,-8.75)
     node[msgl, pos=0.5, above=1.5pt]
-      {\textarabic{الحمولة الموحدة:}~\EN{sqlResult}~\textarabic{و}~\EN{chartConfig}~\textarabic{و}~\EN{answer}};
+      {\textarabic{الحمولة الموحدة:}~\EN{table}~\textarabic{و}~\EN{chart}~\textarabic{و}~\EN{answer}};
   \node[num] at (1.35,-8.75) {8};
 
   \draw[ssee] (\apx,-9.70) -- (\uix,-9.70)
-    node[msgl, pos=0.5, above=1.5pt] {\textarabic{حدث}~\EN{sources}~\textarabic{ثم}~\EN{final}};
+    node[msgl, pos=0.5, above=1.5pt] {\textarabic{حدث}~\EN{final}~\textarabic{(أو}~\EN{error}\textarabic{)}};
   \node[num] at (4.90,-9.70) {9};
 
   \draw[ret] (\uix,-10.55) -- (\ux,-10.55)
@@ -158,15 +145,15 @@
   \node[num] at (1.60,-12.00) {11};
 
   %==========================================================================
-  % SSE frame note (top-left free area)
+  % SSE frame note (top-left free area) — Arabic properly wrapped in \textarabic
   %==========================================================================
   \node[framenote, anchor=north west] at (-4.65,-1.55)
     {\textarabic{\textbf{إطار الحدث في القناة:}}\\[1.5pt]
-     \EN{event: status}\\
-     \EN{id: 42}\\
-     \EN{data: \{"messageAr":}\\
-     \EN{\ "جارٍ توليد الاستعلام",}\\
-     \EN{\ "progress": 45\}}\\[1.5pt]
+     \EN{event: agent\_end}\\
+     \EN{data: \{"agent": "sql",}\\
+     \EN{\ "status": "done",}\\
+     \EN{\ "rows\_count": 12,}\\
+     \EN{\ "note": "}\textarabic{اكتمل الاستعلام}\EN{"\}}\\[1.5pt]
      \textarabic{مطابقة لصيغة}~\EN{text/event-stream}};
 
 \end{tikzpicture}%
